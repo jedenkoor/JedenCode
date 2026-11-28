@@ -24,6 +24,8 @@
     },
     "projects": {
         "title": "Projects",
+        "loadError": "Couldn't load projects. Please refresh the page.",
+        "loading": "Loading projects…",
         "filter": {
             "stackLabel": "Filter projects by stack",
             "sortLabel": "Sorting: {option}",

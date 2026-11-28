@@ -30,4 +30,66 @@ test.describe('Проекты', () => {
             url => url.searchParams.get('stack') === 'Nuxt 3' && url.searchParams.get('utm_source') === 'telegram'
         )
     })
+
+    test('API отдаёт локализованные проекты', async ({ request }) => {
+        const ru = await request.get('/api/projects?locale=ru')
+        const ruProjects = await ru.json()
+
+        expect(ru.status()).toBe(200)
+        expect(ruProjects).toHaveLength(9)
+        expect(ruProjects[0].title).toBe('Leadgid Money')
+
+        const en = await request.get('/api/projects?locale=en')
+        expect((await en.json())).toHaveLength(9)
+    })
+
+    test('API по умолчанию отдаёт английскую локаль', async ({ request }) => {
+        const response = await request.get('/api/projects')
+
+        expect(response.status()).toBe(200)
+        expect((await response.json())).toHaveLength(9)
+    })
+
+    test('API отклоняет неподдерживаемую локаль', async ({ request }) => {
+        const response = await request.get('/api/projects?locale=de')
+
+        expect(response.status()).toBe(400)
+    })
+
+    test('смена языка запрашивает проекты один раз', async ({ page }) => {
+        const requests: string[] = []
+        page.on('request', request => {
+            if (request.url().includes('/api/projects')) requests.push(request.url())
+        })
+
+        await page.goto('/projects')
+        await page.waitForLoadState('networkidle')
+
+        await page.getByRole('link', { name: /Русский/ }).click()
+
+        await expect(page).toHaveURL(/\/ru\/projects/)
+        await expect(page.locator('.project-card')).toHaveCount(9)
+        await expect(page.locator('.project-card__descr').first()).toContainText('Финансовый маркетплейс')
+
+        expect(requests).toHaveLength(1)
+    })
+
+    test('повторный заход на проекты берёт данные из кеша', async ({ page }) => {
+        await page.goto('/projects')
+        await page.waitForLoadState('networkidle')
+
+        const requests: string[] = []
+        page.on('request', request => {
+            if (request.url().includes('/api/projects')) requests.push(request.url())
+        })
+
+        await page.locator('.site-header .site-logo').click()
+        await page.waitForURL(url => url.pathname === '/')
+
+        await page.getByRole('link', { name: 'Projects', exact: true }).click()
+        await expect(page).toHaveURL(/\/projects$/)
+        await expect(page.locator('.project-card')).toHaveCount(9)
+
+        expect(requests).toHaveLength(0)
+    })
 })

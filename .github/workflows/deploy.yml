@@ -58,6 +58,27 @@ jobs:
   e2e:
     needs: build
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: jedencode
+          MARIADB_USER: jedencode
+          MARIADB_PASSWORD: jedencode
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      NUXT_DB_HOST: 127.0.0.1
+      NUXT_DB_PORT: '3306'
+      NUXT_DB_NAME: jedencode
+      NUXT_DB_USER: jedencode
+      NUXT_DB_PASSWORD: jedencode
     steps:
       - uses: actions/checkout@v5
 
@@ -71,6 +92,9 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: ssr-bundle
+
+      - name: Prepare database
+        run: node scripts/apply-sql.mjs db/migrations/001_init.sql db/seed/001_projects.sql
 
       - run: npx playwright install --with-deps chromium
 

@@ -16,7 +16,7 @@ export default defineConfig({
     },
     projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
     webServer: {
-        command: 'node .output/server/index.mjs',
+        command: 'node --env-file-if-exists=.env .output/server/index.mjs',
         cwd: '..',
         url: BASE_URL,
         env: { NITRO_PORT: String(PORT) },
