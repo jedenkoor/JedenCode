@@ -14,12 +14,14 @@ export default defineNuxtConfig({
     ssr: true,
 
     runtimeConfig: {
-        // Доступы к MySQL: только на сервере, маппятся из NUXT_DB_* в .env
+        // Доступы к MySQL и админке: только на сервере, маппятся из NUXT_* в .env
         dbHost: 'localhost',
         dbPort: '3306',
         dbName: '',
         dbUser: '',
-        dbPassword: ''
+        dbPassword: '',
+        adminPasswordHash: '',
+        adminSessionSecret: ''
     },
 
     modules: ['@nuxtjs/i18n'],
