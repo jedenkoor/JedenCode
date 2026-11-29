@@ -34,7 +34,9 @@ const connection = await createConnection({
 
 try {
     for (const file of files) {
-        await connection.query(readFileSync(file, 'utf8'))
+        // BOM ломает SQL-парсер MariaDB, поэтому срезаем его перед отправкой
+        const sql = readFileSync(file, 'utf8').replace(/^\uFEFF/, '')
+        await connection.query(sql)
         console.log(`applied ${file}`)
     }
 } finally {
