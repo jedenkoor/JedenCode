@@ -91,6 +91,9 @@ test.describe('Профиль', () => {
 
     test('главная показывает профиль из базы', async ({ page, request }) => {
         const profile = await fetchProfile(request, 'en')
+
+        expect(profile.experience.length).toBeGreaterThan(0)
+
         const firstJob = profile.experience[0]!
 
         await page.goto('/')
@@ -112,6 +115,9 @@ test.describe('Профиль', () => {
 
     test('профиль попадает в серверный HTML без JavaScript', async ({ request }) => {
         const profile = await fetchProfile(request, 'en')
+
+        expect(profile.experience.length).toBeGreaterThan(0)
+
         const firstJob = profile.experience[0]!
 
         const response = await request.get('/')
