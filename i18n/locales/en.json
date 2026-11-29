@@ -31,8 +31,8 @@
             "sortLabel": "Sorting: {option}",
             "reset": "Reset filter",
             "sort": {
-                "yearAsc": "By creation year",
-                "yearDesc": "By creation year",
+                "yearAsc": "By creation year (oldest first)",
+                "yearDesc": "By creation year (newest first)",
                 "alphabetAsc": "Alphabetically A-Z",
                 "alphabetDesc": "Alphabetically Z-A"
             }

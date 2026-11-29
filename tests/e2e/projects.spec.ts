@@ -22,6 +22,25 @@ test.describe('Проекты', () => {
         ])
     })
 
+    test('сортировка помечает выбранный вариант для скринридеров', async ({ page }) => {
+        await page.goto('/projects')
+
+        await page.locator('.projects-filter-sort__btn').click()
+
+        const items = page.locator('.projects-filter-sort__itembtn')
+        await expect(items).toHaveCount(4)
+        await expect(page.locator('.projects-filter-sort__itembtn[aria-pressed="true"]')).toHaveCount(1)
+
+        const labels = await items.evaluateAll(nodes => nodes.map(node => node.textContent?.trim() ?? ''))
+        expect(labels[0]).not.toBe(labels[1])
+        expect(labels[2]).not.toBe(labels[3])
+
+        await items.first().click()
+
+        await expect(items.first()).toHaveAttribute('aria-pressed', 'true')
+        await expect(page).toHaveURL(url => url.searchParams.get('sort') === 'year-asc')
+    })
+
     test('показывает все карточки', async ({ page }) => {
         await page.goto('/projects')
 

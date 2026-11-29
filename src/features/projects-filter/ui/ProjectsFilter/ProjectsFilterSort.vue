@@ -29,6 +29,7 @@
                     type="button"
                     class="projects-filter-sort__itembtn"
                     :class="{ 'm-active': option.value === sort }"
+                    :aria-pressed="option.value === sort"
                     @click="changeSort(option.value)"
                 >
                     <svg
