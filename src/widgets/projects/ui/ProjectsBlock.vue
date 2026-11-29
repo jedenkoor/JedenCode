@@ -4,12 +4,9 @@
             <h1 class="projects-block__title">{{ t('projects.title') }}</h1>
         </div>
 
-        <p v-if="error" class="projects-block__error">{{ t('projects.loadError') }}</p>
+        <ErrorMessage v-if="error" :text="t('projects.loadError')" />
 
-        <div v-else-if="pending" class="projects-block__loader" role="status" aria-live="polite">
-            <span class="projects-block__spinner" aria-hidden="true"></span>
-            <span class="visually-hidden">{{ t('projects.loading') }}</span>
-        </div>
+        <LoadingSpinner v-else-if="pending" :text="t('projects.loading')" />
 
         <template v-else>
             <ProjectsFilter v-model:filters="filters" v-model:sort="sort" :stacks="stacks" />
@@ -24,6 +21,8 @@ import { $fetch, useI18n } from '#imports'
 import { ProjectsFilter, useProjectsFilter } from '@/features/projects-filter'
 import type { Project } from '@/entities/project'
 import { useAppLocale, useCachedAsyncData } from '@/shared/composables'
+import { ErrorMessage } from '@/shared/ui/error-message'
+import { LoadingSpinner } from '@/shared/ui/loading-spinner'
 import ProjectsList from './ProjectsList.vue'
 
 const { t } = useI18n()
@@ -55,40 +54,6 @@ const { filters, sort, stacks, filteredProjects } = useProjectsFilter(projects, 
     font-weight: 600;
     font-size: 30px;
     transition: color 0.2s;
-}
-
-.projects-block__error {
-    max-width: 420px;
-    margin: 80px auto;
-    font-size: 18px;
-    text-align: center;
-}
-
-.projects-block__loader {
-    display: flex;
-    justify-content: center;
-    margin: 80px 0;
-}
-
-.projects-block__spinner {
-    width: 40px;
-    height: 40px;
-    border: 3px solid var(--accent-text, #7aedf5);
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: projects-spin 0.8s linear infinite;
-}
-
-@keyframes projects-spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .projects-block__spinner {
-        animation-duration: 2s;
-    }
 }
 
 @media screen and (max-width: 1200px) {

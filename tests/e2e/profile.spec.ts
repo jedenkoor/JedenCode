@@ -42,7 +42,7 @@ test.describe('Профиль', () => {
         await expect(page.locator('.profile-overview__name')).toHaveText('Daniil Kuzmin')
         await expect(page.locator('.profile-experience__job')).toHaveCount(4)
         await expect(page.locator('.profile-experience__job-company').first()).toContainText('Elisoft')
-        await expect(page.locator('.profile-block__loader')).toHaveCount(0)
+        await expect(page.locator('.profile-block [role="status"]')).toHaveCount(0)
     })
 
     test('русская главная показывает переведённый профиль', async ({ page }) => {

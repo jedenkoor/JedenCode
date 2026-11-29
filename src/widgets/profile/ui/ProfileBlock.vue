@@ -1,12 +1,9 @@
 <template>
     <section class="profile-block" aria-labelledby="profile-block-title">
         <div class="container">
-            <p v-if="error" class="profile-block__error">{{ t('profile.loadError') }}</p>
+            <ErrorMessage v-if="error" :text="t('profile.loadError')" />
 
-            <div v-else-if="pending" class="profile-block__loader" role="status" aria-live="polite">
-                <span class="profile-block__spinner" aria-hidden="true"></span>
-                <span class="visually-hidden">{{ t('profile.loading') }}</span>
-            </div>
+            <LoadingSpinner v-else-if="pending" :text="t('profile.loading')" />
 
             <template v-else>
                 <ProfileOverview
@@ -33,6 +30,8 @@
 import { $fetch, useI18n } from '#imports'
 import { createEmptyProfile, type Profile } from '@/entities/profile'
 import { useAppLocale, useCachedAsyncData } from '@/shared/composables'
+import { ErrorMessage } from '@/shared/ui/error-message'
+import { LoadingSpinner } from '@/shared/ui/loading-spinner'
 import ProfileOverview from './ProfileOverview.vue'
 import ProfileContacts from './ProfileContacts.vue'
 import ProfileExperienceList from './ProfileExperienceList.vue'
@@ -57,40 +56,6 @@ const { data: profile, error, pending } = await useCachedAsyncData(
 .profile-block {
     padding-top: 30px;
     margin-bottom: 100px;
-}
-
-.profile-block__error {
-    max-width: 420px;
-    margin: 80px auto;
-    font-size: 18px;
-    text-align: center;
-}
-
-.profile-block__loader {
-    display: flex;
-    justify-content: center;
-    margin: 80px 0;
-}
-
-.profile-block__spinner {
-    width: 40px;
-    height: 40px;
-    border: 3px solid var(--accent-text, #7aedf5);
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: profile-spin 0.8s linear infinite;
-}
-
-@keyframes profile-spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .profile-block__spinner {
-        animation-duration: 2s;
-    }
 }
 
 @media screen and (max-width: 767px) {
