@@ -7,6 +7,10 @@
     --accent: #7aedf5;
     /* Акцент для текста: тот же цвет, но отдельная переменная для светлой темы */
     --accent-text: #7aedf5;
+    /* Тёмные чернила для заливки акцентом: белый текст на --accent нечитаем (1.4:1) */
+    --accent-contrast: #222222;
+    /* Ошибки: в тёмной теме светлый оттенок, в светлой — затемнённый */
+    --error-text: #ffb3b3;
     --accent-logo: #50a5ab;
     --toggle-color-secondary: #eec413;
 }
@@ -20,6 +24,7 @@
     --accent: #2bc9d4;
     /* Затемнённый акцент: контраст с фоном >= 4.5:1 для WCAG AA */
     --accent-text: #0f6f78;
+    --error-text: #b42318;
     --accent-logo: #2bc9d4;
     --toggle-color-secondary: #fe7765;
 }

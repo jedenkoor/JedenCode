@@ -94,13 +94,13 @@ useHead({
     }
 
     &[aria-invalid='true'] {
-        border-color: #ff6b6b;
+        border-color: var(--error-text, #ffb3b3);
     }
 }
 
 .admin-login__error {
     margin: 0;
-    color: #ffb3b3;
+    color: var(--error-text, #ffb3b3);
     font-size: 14px;
 }
 
@@ -108,10 +108,10 @@ useHead({
     justify-self: start;
     margin-top: 8px;
     padding: 8px 20px;
-    background-color: var(--accent-text, #7aedf5);
+    background-color: var(--accent, #7aedf5);
     border: none;
     border-radius: 5px;
-    color: #10171a;
+    color: var(--accent-contrast, #222222);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
