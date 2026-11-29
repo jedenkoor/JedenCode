@@ -40,15 +40,13 @@ defineProps<{
     border: 1px solid var(--main-text, #fff);
     border-radius: 5px;
     font-size: 14px;
-    transition:
-        color 0.2s,
-        border-color 0.2s;
     overflow-wrap: anywhere;
 
-    &:hover,
-    &:focus {
-        color: var(--accent-text, #7aedf5);
-        border-color: var(--accent-text, #7aedf5);
+    @media (hover: hover) {
+        &:hover {
+            color: var(--accent-text, #7aedf5);
+            border-color: var(--accent-text, #7aedf5);
+        }
     }
 }
 </style>

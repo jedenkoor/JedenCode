@@ -73,9 +73,10 @@ withDefaults(
     box-shadow: inset 0 0 0 1px transparent;
     transition: box-shadow 0.2s;
 
-    &:hover,
-    &:focus-within {
-        box-shadow: inset 0 0 0 1px var(--accent, #7aedf5);
+    @media (hover: hover) {
+        &:hover {
+            box-shadow: inset 0 0 0 1px var(--accent, #7aedf5);
+        }
     }
 }
 
@@ -155,11 +156,11 @@ withDefaults(
     font-size: 14px;
     text-decoration: underline;
     text-underline-offset: 4px;
-    transition: color 0.2s;
 
-    &:hover,
-    &:focus {
-        color: var(--accent-text, #7aedf5);
+    @media (hover: hover) {
+        &:hover {
+            color: var(--accent-text, #7aedf5);
+        }
     }
 }
 

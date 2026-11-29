@@ -149,9 +149,10 @@ defineProps<{
 .profile-experience__project-link {
     text-decoration: underline;
 
-    &:hover,
-    &:focus {
-        color: var(--accent-text, #7aedf5);
+    @media (hover: hover) {
+        &:hover {
+            color: var(--accent-text, #7aedf5);
+        }
     }
 }
 

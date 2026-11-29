@@ -55,12 +55,14 @@ const localePath = useLocalePath()
 }
 
 .site-header__link {
-    transition: color 0.2s;
-
-    &:hover,
-    &:focus,
     &.router-link-active {
         color: var(--accent-text, #7aedf5);
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            color: var(--accent-text, #7aedf5);
+        }
     }
 }
 

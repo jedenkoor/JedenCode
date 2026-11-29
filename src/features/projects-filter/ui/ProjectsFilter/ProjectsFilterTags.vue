@@ -42,9 +42,10 @@ const modelValue = defineModel<string[]>({ required: true })
     padding: 20px 38px;
     cursor: pointer;
 
-    &:hover,
-    &:focus {
-        color: var(--accent-text, #7aedf5);
+    @media (hover: hover) {
+        &:hover {
+            color: var(--accent-text, #7aedf5);
+        }
     }
 
     &::before {

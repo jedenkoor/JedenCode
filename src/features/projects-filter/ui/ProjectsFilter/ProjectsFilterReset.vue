@@ -44,9 +44,10 @@ const emit = defineEmits<{
     cursor: pointer;
     transition: color 0.2s;
 
-    &:hover,
-    &:focus {
-        color: var(--accent-text, #7aedf5);
+    @media (hover: hover) {
+        &:hover {
+            color: var(--accent-text, #7aedf5);
+        }
     }
 }
 

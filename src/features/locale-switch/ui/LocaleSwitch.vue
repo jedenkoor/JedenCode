@@ -71,11 +71,16 @@ function handleSelect(code: AppLocale): void {
         color 0.2s,
         opacity 0.2s;
 
-    &:hover,
-    &:focus,
     &.m-active {
         color: var(--accent-text, #7aedf5);
         opacity: 1;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            color: var(--accent-text, #7aedf5);
+            opacity: 1;
+        }
     }
 }
 </style>

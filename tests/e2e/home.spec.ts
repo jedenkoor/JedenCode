@@ -29,4 +29,34 @@ test.describe('Главная', () => {
         await page.goto('/')
         await expect(page).toHaveURL(/\/ru$/)
     })
+
+    test('смена темы переключает тему', async ({ page }) => {
+        await page.goto('/')
+
+        const html = page.locator('html')
+        const wasLight = await html.evaluate(element => element.classList.contains('light-theme'))
+
+        await page.locator('.theme-toggle').click()
+
+        await expect
+            .poll(() => html.evaluate(element => element.classList.contains('light-theme')))
+            .toBe(!wasLight)
+    })
+
+    test('смена темы работает без анимации при reduced motion', async ({ browser }) => {
+        const context = await browser.newContext({ reducedMotion: 'reduce' })
+        const page = await context.newPage()
+        await page.goto('/')
+
+        const html = page.locator('html')
+        const wasLight = await html.evaluate(element => element.classList.contains('light-theme'))
+
+        await page.locator('.theme-toggle').click()
+
+        await expect
+            .poll(() => html.evaluate(element => element.classList.contains('light-theme')))
+            .toBe(!wasLight)
+
+        await context.close()
+    })
 })

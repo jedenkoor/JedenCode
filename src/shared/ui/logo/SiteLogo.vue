@@ -59,9 +59,10 @@ defineProps<{
     max-width: 250px;
     color: var(--main-text, #fff);
 
-    &:hover .site-logo__bg,
-    &:focus .site-logo__bg {
-        fill: var(--accent-logo, #50a5ab);
+    @media (hover: hover) {
+        &:hover .site-logo__bg {
+            fill: var(--accent-logo, #50a5ab);
+        }
     }
 }
 
@@ -74,7 +75,7 @@ defineProps<{
 }
 
 .site-logo__bg {
-    transition: fill 0.3s ease-in-out;
+    transition: fill 0.2s;
     fill: var(--main-bg, #222222);
 }
 

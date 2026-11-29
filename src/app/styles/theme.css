@@ -16,10 +16,24 @@
     --main-bg: #f3f3f3;
     --secondary-bg: #fff;
     --projects-bg: #f3f3f3;
-    --main-text: #222222;
+    --main-text: #000000;
     --accent: #2bc9d4;
     /* Затемнённый акцент: контраст с фоном >= 4.5:1 для WCAG AA */
     --accent-text: #0f6f78;
     --accent-logo: #2bc9d4;
     --toggle-color-secondary: #fe7765;
+}
+
+/* Смена темы: кроссфейд между снимками страницы */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 250ms;
+    animation-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none;
+    }
 }

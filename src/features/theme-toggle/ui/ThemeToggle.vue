@@ -6,8 +6,10 @@
         :aria-pressed="isMounted ? isLightTheme : undefined"
         @click="toggleTheme"
     >
-        <span class="theme-toggle__moon" aria-hidden="true"></span>
-        <span class="theme-toggle__sun" aria-hidden="true"></span>
+        <span class="theme-toggle__icon" aria-hidden="true">
+            <span class="theme-toggle__moon" aria-hidden="true"></span>
+            <span class="theme-toggle__sun" aria-hidden="true"></span>
+        </span>
         <!-- Ray N is rotated by N * 30deg; numbering starts at 3 as in the original nth-child layout -->
         <small
             v-for="ray in 6"
@@ -45,6 +47,12 @@ onMounted(() => {
 
 <style scoped>
 .theme-toggle {
+    --toggle-icon-rotate: 0deg;
+    --toggle-moon-transform: scale(0) translate(25%, -25%);
+    --toggle-ray-offset: 0deg;
+    --toggle-ray-hover: 0deg;
+    --toggle-ray-height: 121%;
+
     position: relative;
     display: flex;
     align-items: center;
@@ -56,10 +64,20 @@ onMounted(() => {
     border: none;
     cursor: pointer;
 
-    &:hover .theme-toggle__ray,
-    &:focus .theme-toggle__ray {
-        transform: rotate(calc(var(--ray, 0) * 30deg - 20deg));
+    @media (hover: hover) {
+        &:hover {
+            --toggle-icon-rotate: -20deg;
+            --toggle-ray-hover: -20deg;
+        }
     }
+}
+
+/* Солнце и луна вращаются вместе: полумесяц поворачивается как единая фигура */
+.theme-toggle__icon {
+    position: relative;
+    display: flex;
+    transform: rotate(var(--toggle-icon-rotate));
+    transition: transform 0.4s;
 }
 
 .theme-toggle__sun {
@@ -75,11 +93,11 @@ onMounted(() => {
     z-index: -1;
     display: block;
     width: 2px;
-    height: 121%;
+    height: var(--toggle-ray-height);
     background: var(--toggle-color-secondary, #eec413);
-    transform: rotate(calc(var(--ray, 0) * 30deg));
+    transform: rotate(calc(var(--ray, 0) * 30deg + var(--toggle-ray-offset) + var(--toggle-ray-hover)));
     transition:
-        0.4s all,
+        transform 0.4s,
         height 0.3s ease-in-out;
 }
 
@@ -88,36 +106,22 @@ onMounted(() => {
     top: 0;
     right: 0;
     z-index: 9;
-    width: 28px;
-    height: 28px;
+    width: 27px;
+    height: 27px;
     background: var(--main-bg, #222222);
     border-radius: 50%;
-    transform: scale(0) translate(25%, -25%);
+    transform: var(--toggle-moon-transform);
     transform-origin: right;
-    transition: 0.4s transform;
+    transition: transform 0.4s;
 }
 
-/* Light theme: .light-theme is set on <html> */
-
+/* Light theme: .light-theme ставится на <html> */
 .light-theme .theme-toggle {
+    --toggle-moon-transform: scale(1) translate(11%, -11%);
+    --toggle-ray-offset: -45deg;
+    --toggle-ray-height: 0;
+
     background-color: var(--main-bg, #222222);
 }
 
-.light-theme .theme-toggle__moon {
-    transform: scale(1) translate(11%, -11%);
-}
-
-.light-theme .theme-toggle:hover .theme-toggle__moon,
-.light-theme .theme-toggle:focus .theme-toggle__moon {
-    transform: scale(1) translate(-3%, -18%);
-}
-
-.light-theme .theme-toggle .theme-toggle__ray {
-    height: 0;
-    transform: rotate(calc(var(--ray, 0) * 30deg - 45deg));
-    transition:
-        0.4s,
-        transform 0.4s,
-        height 0.2s 0.1s;
-}
 </style>

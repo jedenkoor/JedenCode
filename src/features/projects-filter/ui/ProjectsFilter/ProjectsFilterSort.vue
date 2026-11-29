@@ -111,10 +111,14 @@ function changeSort(value: SortValue) {
     cursor: pointer;
     transition: color 0.2s;
 
-    &:hover,
-    &:focus,
     &.m-active {
         color: var(--accent-text, #7aedf5);
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            color: var(--accent-text, #7aedf5);
+        }
     }
 }
 
@@ -157,10 +161,14 @@ function changeSort(value: SortValue) {
     cursor: pointer;
     transition: color 0.2s;
 
-    &:hover,
-    &:focus,
     &.m-active {
         color: var(--accent-text, #7aedf5);
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            color: var(--accent-text, #7aedf5);
+        }
     }
 }
 

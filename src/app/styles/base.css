@@ -46,8 +46,11 @@ p:last-child {
 }
 
 a {
-    color: unset;
+    color: var(--main-text, #fff);
     text-decoration: none;
+    transition:
+        color 0.2s,
+        border-color 0.2s;
 }
 
 b {
