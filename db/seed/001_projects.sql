@@ -1,5 +1,8 @@
 -- Начальные проекты портфолио для чистой установки базы.
 -- Повторный запуск обновляет записи по slug и не создаёт дубли.
+-- Проекты, убранные из этого файла, в базе остаются: сид не удаляет данные.
+-- Для полностью чистой установки сначала очистите таблицу:
+--   DELETE FROM projects;
 
 INSERT INTO projects (slug, type, title_en, title_ru, description_en, description_ru, demo, repo, image, stack, year, sort_order, is_published)
 VALUES
