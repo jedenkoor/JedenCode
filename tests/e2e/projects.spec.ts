@@ -1,6 +1,27 @@
 import { expect, test } from '@playwright/test'
 
 test.describe('Проекты', () => {
+    test('теги фильтра идут в заданном приоритете', async ({ page }) => {
+        await page.goto('/projects')
+
+        const values = await page
+            .locator('.projects-filter-tags__input')
+            .evaluateAll(inputs => inputs.map(input => (input as HTMLInputElement).value))
+
+        expect(values).toEqual([
+            'Nuxt 3',
+            'Nuxt 2',
+            'Vue 2',
+            'TypeScript',
+            'JavaScript',
+            'SSR',
+            'SEO',
+            'Webpack',
+            'ModX',
+            'jQuery'
+        ])
+    })
+
     test('показывает все карточки', async ({ page }) => {
         await page.goto('/projects')
 
@@ -10,7 +31,7 @@ test.describe('Проекты', () => {
     test('фильтрует по стеку из query', async ({ page }) => {
         await page.goto('/projects?stack=Nuxt%203')
 
-        await expect(page.locator('.project-card')).toHaveCount(2)
+        await expect(page.locator('.project-card')).toHaveCount(3)
         await expect(page.locator('.projects-filter-tags__input:checked')).toHaveCount(1)
     })
 
@@ -19,7 +40,7 @@ test.describe('Проекты', () => {
         const html = await response.text()
 
         expect(response.status()).toBe(200)
-        expect((html.match(/class="project-card"/g) ?? []).length).toBe(2)
+        expect((html.match(/class="project-card"/g) ?? []).length).toBe(3)
     })
 
     test('фильтр сохраняет посторонние query-параметры', async ({ page }) => {

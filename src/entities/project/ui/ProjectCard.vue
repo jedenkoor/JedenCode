@@ -138,6 +138,7 @@ withDefaults(
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    margin-top: auto;
     padding-left: 0;
     list-style: none;
 }
@@ -151,8 +152,7 @@ withDefaults(
     position: relative;
     z-index: 1;
     align-self: flex-start;
-    margin-top: auto;
-    padding-top: 16px;
+    margin-top: 16px;
     font-size: 14px;
     text-decoration: underline;
     text-underline-offset: 4px;

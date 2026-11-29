@@ -3,6 +3,7 @@ import { useRoute, useRouter } from '#imports'
 import type { Project } from '@/entities/project'
 import type { AppLocale } from '@/shared/constants'
 import { buildQuery, readQueryState, selectProjects } from './query'
+import { sortStacks } from './stackPriority'
 import type { SortValue } from './sort'
 
 /**
@@ -23,7 +24,12 @@ export function useProjectsFilter(
     const projectList = computed<readonly Project[]>(() => toValue(projects))
     const collator = computed<Intl.Collator>(() => new Intl.Collator(toValue(locale), { sensitivity: 'base' }))
 
-    const stacks = computed<string[]>(() => [...new Set(projectList.value.flatMap(project => project.stack))].sort())
+    const stacks = computed<string[]>(() =>
+        sortStacks(
+            [...new Set(projectList.value.flatMap(project => project.stack))],
+            collator.value
+        )
+    )
 
     const initialState = readQueryState(route.query, stacks.value)
     const filters = ref<string[]>(initialState.filters)
