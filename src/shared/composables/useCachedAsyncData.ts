@@ -1,4 +1,4 @@
-import { computed, useAsyncData } from '#imports'
+import { computed, setResponseStatus, useAsyncData, useRequestEvent } from '#imports'
 import { checkIsCacheFresh, DEFAULT_CACHE_TTL_MS, type CachePayload } from '@/shared/lib/cache'
 
 type UseCachedAsyncDataOptions<TResponse, TResult> = {
@@ -24,6 +24,8 @@ export async function useCachedAsyncData<TResponse, TResult = TResponse>(
 ) {
     const transform = options.transform ?? ((response: TResponse) => response as unknown as TResult)
     const ttlMs = options.ttlMs ?? DEFAULT_CACHE_TTL_MS
+    // Событие берём до `await`: после него Nuxt-контекст недоступен
+    const requestEvent = import.meta.server ? useRequestEvent() : undefined
 
     const request = useAsyncData<CachePayload<TResult>>(
         key,
@@ -43,7 +45,13 @@ export async function useCachedAsyncData<TResponse, TResult = TResponse>(
         }
     )
 
-    if (import.meta.server) await request
+    if (import.meta.server) {
+        await request
+
+        // Ошибка данных на SSR не должна отдавать 200: краулер проиндексирует страницу
+        // с текстом ошибки, а health-check деплоя её не заметит.
+        if (request.error.value && requestEvent) setResponseStatus(requestEvent, 503)
+    }
 
     return {
         data: computed(() => request.data.value.data),

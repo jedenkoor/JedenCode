@@ -54,6 +54,8 @@ jobs:
         run: |
           curl --fail --silent --show-error --retry 5 --retry-delay 2 \
             "${{ secrets.SITE_URL }}/" > /dev/null
+          curl --fail --silent --show-error --retry 5 --retry-delay 2 \
+            "${{ secrets.SITE_URL }}/api/profile?locale=ru" > /dev/null
           test "$(curl --silent --show-error --retry 5 --retry-delay 2 \
             -o /dev/null -w '%{http_code}' "${{ secrets.SITE_URL }}/ru/unknown-page")" = "404"
 
