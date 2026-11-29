@@ -7,9 +7,12 @@ const FORCED_ERROR_PATHS: Record<string, string> = {
 
 /**
  * Локальная проверка состояния ошибки: при NUXT_API_FAIL=projects
- * запросы к /api/projects отвечают 500. В проде переменной нет.
+ * запросы к /api/projects отвечают 500. Работает только в `nuxt dev`,
+ * в собранный сервер ветка не попадает.
  */
 export default defineEventHandler(event => {
+    if (!import.meta.dev) return
+
     const target = process.env.NUXT_API_FAIL
 
     if (!target) return

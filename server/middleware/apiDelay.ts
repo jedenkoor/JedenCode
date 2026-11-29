@@ -8,10 +8,12 @@ const parseDelay = (value: string | undefined): number => {
 
 /**
  * Искусственная задержка API для локальной проверки прелоадеров.
- * Включается только переменной NUXT_API_DELAY_MS (например, 1500).
- * В проде переменной нет, поэтому задержка равна нулю.
+ * Работает только в `nuxt dev` и включается переменной NUXT_API_DELAY_MS (например, 1500).
+ * В собранный сервер не попадает: ветка вырезается при сборке.
  */
 export default defineEventHandler(async event => {
+    if (!import.meta.dev) return
+
     const delay = parseDelay(process.env.NUXT_API_DELAY_MS)
 
     if (!delay) return
