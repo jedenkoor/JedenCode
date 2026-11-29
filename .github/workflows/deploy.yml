@@ -28,6 +28,8 @@ jobs:
 
       - run: npx vue-tsc -p tests/tsconfig.json --noEmit
 
+      - run: npx tsc -p scripts/tsconfig.json --noEmit
+
   build:
     needs: test
     runs-on: ubuntu-latest
