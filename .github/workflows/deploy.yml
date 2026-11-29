@@ -94,7 +94,7 @@ jobs:
           name: ssr-bundle
 
       - name: Prepare database
-        run: node scripts/apply-sql.mjs db/migrations/001_init.sql db/seed/001_projects.sql db/seed/002_profile.sql
+        run: node scripts/apply-sql.mjs db/migrations/001_init.sql db/migrations/002_messages_contact_kind.sql db/seed/001_projects.sql db/seed/002_profile.sql
 
       - run: npx playwright install --with-deps chromium
 
