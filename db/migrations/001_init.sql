@@ -134,20 +134,6 @@ CREATE TABLE IF NOT EXISTS projects (
     KEY projects_year (year)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS messages (
-    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    name VARCHAR(120) NOT NULL,
-    contact VARCHAR(255) NOT NULL,
-    message TEXT NOT NULL,
-    ip VARCHAR(45) DEFAULT NULL,
-    user_agent VARCHAR(255) DEFAULT NULL,
-    status ENUM ('new', 'read', 'archived') NOT NULL DEFAULT 'new',
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (id),
-    KEY messages_created (created_at),
-    KEY messages_status (status, created_at)
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
-
 CREATE TABLE IF NOT EXISTS schema_migrations (
     version VARCHAR(64) NOT NULL,
     applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
