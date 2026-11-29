@@ -8,7 +8,14 @@ export {
     LOCALE_NAMES,
     type AppLocale
 } from './locale'
-export { CONTACT_HONEYPOT_FIELD, CONTACT_LIMITS } from './contact'
+export {
+    CONTACT_CHANNELS,
+    CONTACT_HONEYPOT_FIELD,
+    CONTACT_LIMITS,
+    DEFAULT_CONTACT_CHANNEL,
+    checkIsContactChannel,
+    type ContactChannel
+} from './contact'
 export {
     THEME_COLOR_DARK,
     THEME_DARK_VALUE,

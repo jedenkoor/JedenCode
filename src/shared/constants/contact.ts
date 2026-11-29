@@ -10,3 +10,13 @@ export const CONTACT_LIMITS = {
 
 /** Скрытое поле-ловушка: люди его не видят и не заполняют */
 export const CONTACT_HONEYPOT_FIELD = 'website'
+
+/** Каналы связи в том порядке, в каком они идут в селекте */
+export const CONTACT_CHANNELS = ['email', 'telegram', 'whatsapp', 'phone'] as const
+
+export type ContactChannel = (typeof CONTACT_CHANNELS)[number]
+
+export const DEFAULT_CONTACT_CHANNEL: ContactChannel = 'email'
+
+export const checkIsContactChannel = (value: unknown): value is ContactChannel =>
+    typeof value === 'string' && CONTACT_CHANNELS.some(channel => channel === value)
