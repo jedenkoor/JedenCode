@@ -61,7 +61,7 @@ NUXT_DB_PASSWORD=<password>
 Schema and seed data are plain SQL files. Apply them to an empty database in this order:
 
 ```
-node scripts/apply-sql.mjs db/migrations/001_init.sql db/migrations/002_drop_messages.sql db/seed/001_projects.sql db/seed/002_profile.sql
+node scripts/apply-sql.mjs db/migrations/001_init.sql db/seed/001_projects.sql db/seed/002_profile.sql
 ```
 
 `001_projects.sql` upserts by `slug`; `002_profile.sql` replaces the whole profile. Both are safe to
