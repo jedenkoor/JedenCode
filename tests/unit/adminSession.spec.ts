@@ -1,6 +1,4 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createEvent, type H3Event } from 'h3'
-import { IncomingMessage, ServerResponse } from 'node-mock-http'
 import { ADMIN_SESSION_MAX_AGE_SECONDS, buildAdminSessionConfig } from '../../server/utils/adminSessionConfig'
 import {
     checkIsAdminSession,
@@ -8,22 +6,13 @@ import {
     readAdminSession,
     setAdminSession
 } from '../../server/utils/adminSession'
+import { createTestEvent, type TestEvent } from '../helpers/mockEvent'
 
 const SECRET = 's'.repeat(32)
 const OTHER_SECRET = 'o'.repeat(32)
 const config = buildAdminSessionConfig(SECRET, false)
 
-const createTestEvent = (cookie?: string): { event: H3Event; response: ServerResponse } => {
-    const request = new IncomingMessage({ url: '/' })
-
-    if (cookie) request.headers.cookie = cookie
-
-    const response = new ServerResponse(request)
-
-    return { event: createEvent(request, response), response }
-}
-
-const takeCookiePair = (response: ServerResponse): string =>
+const takeCookiePair = (response: TestEvent['response']): string =>
     String(response.getHeader('set-cookie') ?? '').split(';')[0] ?? ''
 
 describe('adminSession', () => {
@@ -51,7 +40,7 @@ describe('adminSession', () => {
         const first = createTestEvent()
         await setAdminSession(first.event, config)
 
-        const second = createTestEvent(takeCookiePair(first.response))
+        const second = createTestEvent({ cookie: takeCookiePair(first.response) })
         const session = await readAdminSession(second.event, config)
 
         expect(checkIsAdminSession(session)).toBe(true)
@@ -59,7 +48,7 @@ describe('adminSession', () => {
     })
 
     it('не принимает подделанную cookie', async () => {
-        const { event } = createTestEvent('admin_session=Fe26.2**forged')
+        const { event } = createTestEvent({ cookie: 'admin_session=Fe26.2**forged' })
 
         expect(checkIsAdminSession(await readAdminSession(event, config))).toBe(false)
     })
@@ -68,7 +57,7 @@ describe('adminSession', () => {
         const first = createTestEvent()
         await setAdminSession(first.event, config)
 
-        const second = createTestEvent(takeCookiePair(first.response))
+        const second = createTestEvent({ cookie: takeCookiePair(first.response) })
         const session = await readAdminSession(second.event, buildAdminSessionConfig(OTHER_SECRET, false))
 
         expect(checkIsAdminSession(session)).toBe(false)
@@ -83,7 +72,7 @@ describe('adminSession', () => {
         vi.setSystemTime(Date.now() + (ADMIN_SESSION_MAX_AGE_SECONDS + 60) * 1000)
 
         try {
-            const expired = createTestEvent(cookie)
+            const expired = createTestEvent({ cookie })
             const session = await readAdminSession(expired.event, config)
 
             expect(checkIsAdminSession(session)).toBe(false)
@@ -107,7 +96,7 @@ describe('adminSession', () => {
 
         expect(String(response.getHeader('set-cookie'))).toContain('Max-Age=0')
 
-        const afterClear = createTestEvent('admin_session=')
+        const afterClear = createTestEvent({ cookie: 'admin_session=' })
         expect(checkIsAdminSession(await readAdminSession(afterClear.event, config))).toBe(false)
     })
 })

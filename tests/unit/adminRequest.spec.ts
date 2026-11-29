@@ -1,17 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { createEvent, type H3Event } from 'h3'
-import { IncomingMessage, ServerResponse } from 'node-mock-http'
 import { checkIsAllowedOrigin, setAdminNoStore } from '../../server/utils/adminRequest'
-
-const createTestEvent = (headers: Record<string, string> = {}): { event: H3Event; response: ServerResponse } => {
-    const request = new IncomingMessage({ url: '/' })
-
-    Object.assign(request.headers, headers)
-
-    const response = new ServerResponse(request)
-
-    return { event: createEvent(request, response), response }
-}
+import { createTestEvent } from '../helpers/mockEvent'
 
 describe('checkIsAllowedOrigin', () => {
     it('пропускает запрос без Origin', () => {
