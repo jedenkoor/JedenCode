@@ -1,7 +1,7 @@
 import type { SessionConfig } from 'h3'
 import { useRuntimeConfig } from '#imports'
-import { checkIsAdminPasswordHashFormat } from './adminPassword'
-import { ADMIN_SESSION_SECRET_MIN_LENGTH, buildAdminSessionConfig } from './adminSessionConfig'
+import { checkIsAdminPasswordHashFormat } from './password'
+import { ADMIN_SESSION_SECRET_MIN_LENGTH, buildAdminSessionConfig } from './sessionConfig'
 
 /** Конфиг сессии из runtime config; `secure` включён везде, кроме локальной разработки */
 export const getAdminSessionConfig = (): SessionConfig => {

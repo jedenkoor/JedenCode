@@ -1,5 +1,5 @@
 import { deleteCookie, getCookie, useSession, type H3Event, type SessionConfig } from 'h3'
-import { ADMIN_SESSION_NAME } from './adminSessionConfig'
+import { ADMIN_SESSION_NAME } from './sessionConfig'
 
 export type AdminSessionData = {
     isAdmin?: boolean

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { mapProjectRowToAdmin, type ProjectAdminRow } from '../../server/repositories/projectMapper'
+import { mapProjectRowToAdmin, type ProjectAdminRow } from '../../../server/repositories/projectMapper'
 
 const row: ProjectAdminRow = {
     id: 7,

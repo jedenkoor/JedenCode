@@ -5,7 +5,7 @@ import {
     checkIsLoginBlocked,
     registerLoginFailure,
     resetLoginAttempts
-} from '../../server/utils/adminLoginRateLimit'
+} from '../../../server/utils/admin/loginRateLimit'
 
 const START = 1_700_000_000_000
 

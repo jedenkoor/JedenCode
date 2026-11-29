@@ -1,7 +1,7 @@
 import { createError, defineEventHandler } from 'h3'
-import { checkIsAllowedOrigin, setAdminNoStore } from '../../utils/adminRequest'
-import { checkIsAdminAuthConfigured, getAdminSessionConfig } from '../../utils/adminEnv'
-import { clearAdminSession } from '../../utils/adminSession'
+import { checkIsAllowedOrigin, setAdminNoStore } from '../../utils/admin/request'
+import { checkIsAdminAuthConfigured, getAdminSessionConfig } from '../../utils/admin/env'
+import { clearAdminSession } from '../../utils/admin/session'
 
 /** Выход: данные сессии стираются, cookie удаляется */
 export default defineEventHandler(async event => {

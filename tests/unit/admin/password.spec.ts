@@ -3,7 +3,7 @@ import {
     checkIsAdminPassword,
     checkIsAdminPasswordHashFormat,
     hashAdminPassword
-} from '../../server/utils/adminPassword'
+} from '../../../server/utils/admin/password'
 
 const SALT = Buffer.from('00112233445566778899aabbccddeeff', 'hex')
 const PASSWORD = 'корректный-пароль-админа'

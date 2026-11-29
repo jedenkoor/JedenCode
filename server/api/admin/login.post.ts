@@ -1,13 +1,13 @@
 import { createError, defineEventHandler, getRequestIP, readBody } from 'h3'
-import { checkIsAdminPassword } from '../../utils/adminPassword'
-import { checkIsAllowedOrigin, setAdminNoStore } from '../../utils/adminRequest'
-import { checkIsAdminAuthConfigured, getAdminPasswordHash, getAdminSessionConfig } from '../../utils/adminEnv'
+import { checkIsAdminPassword } from '../../utils/admin/password'
+import { checkIsAllowedOrigin, setAdminNoStore } from '../../utils/admin/request'
+import { checkIsAdminAuthConfigured, getAdminPasswordHash, getAdminSessionConfig } from '../../utils/admin/env'
 import {
     checkIsLoginBlocked,
     registerLoginFailure,
     resetLoginAttempts
-} from '../../utils/adminLoginRateLimit'
-import { setAdminSession } from '../../utils/adminSession'
+} from '../../utils/admin/loginRateLimit'
+import { setAdminSession } from '../../utils/admin/session'
 
 /** Вход в админку: пароль сверяется с хешем из окружения */
 export default defineEventHandler(async event => {

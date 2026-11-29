@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
-import { ADMIN_SESSION_MAX_AGE_SECONDS, buildAdminSessionConfig } from '../../server/utils/adminSessionConfig'
+import { ADMIN_SESSION_MAX_AGE_SECONDS, buildAdminSessionConfig } from '../../../server/utils/admin/sessionConfig'
 import {
     checkIsAdminSession,
     clearAdminSession,
     readAdminSession,
     setAdminSession
-} from '../../server/utils/adminSession'
-import { createTestEvent, type TestEvent } from '../helpers/mockEvent'
+} from '../../../server/utils/admin/session'
+import { createTestEvent, type TestEvent } from '../../helpers/mockEvent'
 
 const SECRET = 's'.repeat(32)
 const OTHER_SECRET = 'o'.repeat(32)

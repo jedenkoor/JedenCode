@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto'
-import { hashAdminPassword } from '../server/utils/adminPassword.ts'
+import { hashAdminPassword } from '../server/utils/admin/password.ts'
 
 /**
  * Генерация хеша пароля для `NUXT_ADMIN_PASSWORD_HASH`.

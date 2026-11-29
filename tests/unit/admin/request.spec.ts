@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { checkIsAllowedOrigin, setAdminNoStore } from '../../server/utils/adminRequest'
-import { createTestEvent } from '../helpers/mockEvent'
+import { checkIsAllowedOrigin, setAdminNoStore } from '../../../server/utils/admin/request'
+import { createTestEvent } from '../../helpers/mockEvent'
 
 describe('checkIsAllowedOrigin', () => {
     it('пропускает запрос без Origin', () => {

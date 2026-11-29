@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
-import { hashAdminPassword } from '../server/utils/adminPassword'
+import { hashAdminPassword } from '../server/utils/admin/password'
 import {
     TEST_ADMIN_PASSWORD,
     TEST_ADMIN_PASSWORD_SALT,

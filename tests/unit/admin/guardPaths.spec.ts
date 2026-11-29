@@ -5,7 +5,7 @@ import {
     checkIsAdminPagePath,
     checkIsPublicAdminPath,
     stripLocalePrefix
-} from '../../server/utils/adminGuardPaths'
+} from '../../../server/utils/admin/guardPaths'
 
 describe('stripLocalePrefix', () => {
     it('убирает префикс языка', () => {

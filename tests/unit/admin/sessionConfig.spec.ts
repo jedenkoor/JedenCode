@@ -4,7 +4,7 @@ import {
     ADMIN_SESSION_NAME,
     ADMIN_SESSION_SECRET_MIN_LENGTH,
     buildAdminSessionConfig
-} from '../../server/utils/adminSessionConfig'
+} from '../../../server/utils/admin/sessionConfig'
 
 const SECRET = 's'.repeat(ADMIN_SESSION_SECRET_MIN_LENGTH)
 

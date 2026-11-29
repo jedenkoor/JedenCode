@@ -1,12 +1,12 @@
 import { createError, defineEventHandler, getRequestURL, sendRedirect, setHeader } from 'h3'
-import { checkIsAdminAuthConfigured, getAdminSessionConfig } from '../utils/adminEnv'
+import { checkIsAdminAuthConfigured, getAdminSessionConfig } from '../utils/admin/env'
 import {
     checkIsAdminApiPath,
     checkIsAdminPagePath,
     checkIsPublicAdminPath,
     stripLocalePrefix
-} from '../utils/adminGuardPaths'
-import { checkIsAdminSession, readAdminSession } from '../utils/adminSession'
+} from '../utils/admin/guardPaths'
+import { checkIsAdminSession, readAdminSession } from '../utils/admin/session'
 
 const ADMIN_LOGIN_URL = '/admin/login'
 
