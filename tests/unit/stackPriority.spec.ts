@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { STACK_PRIORITY, sortStacks } from '@/features/projects-filter/model/stackPriority'
+import { STACK_PRIORITY, sortStacks } from '@/features/projects-filter/@x/tests'
 
 const collator = new Intl.Collator('en', { sensitivity: 'base' })
 

@@ -1,12 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { LocationQuery } from 'vue-router'
-import { DEFAULT_SORT } from '@/features/projects-filter/model/sort'
-import {
-    buildQuery,
-    checkIsSortValue,
-    readQueryState,
-    readStackQuery
-} from '@/features/projects-filter/model/query'
+import { DEFAULT_SORT, buildQuery, checkIsSortValue, readQueryState, readStackQuery } from '@/features/projects-filter/@x/tests'
 
 const STACKS = ['Nuxt 3', 'TypeScript', 'Vue'] as const
 

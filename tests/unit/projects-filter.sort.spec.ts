@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findSortOption, sortOptions, type SortValue } from '@/features/projects-filter/model/sort'
+import { findSortOption, sortOptions, type SortValue } from '@/features/projects-filter/@x/tests'
 import { makeProject } from './fixtures/projects'
 
 const collator = new Intl.Collator('en', { sensitivity: 'base' })

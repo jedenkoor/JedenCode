@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { selectProjects } from '@/features/projects-filter/model/query'
+import { selectProjects } from '@/features/projects-filter/@x/tests'
 import { makeProject } from './fixtures/projects'
 
 const collator = new Intl.Collator('en', { sensitivity: 'base' })

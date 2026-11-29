@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import { describe, expect, it } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import ProjectsFilterSort from '@/features/projects-filter/ui/ProjectsFilter/ProjectsFilterSort.vue'
+import { ProjectsFilterSort } from '@/features/projects-filter'
 
 describe('ProjectsFilterSort', () => {
     it('помечает выбранную сортировку через aria-pressed', async () => {

@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import { describe, expect, it } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import ProjectsFilterTags from '@/features/projects-filter/ui/ProjectsFilter/ProjectsFilterTags.vue'
+import { ProjectsFilterTags } from '@/features/projects-filter'
 
 const stacks = ['Nuxt 3', 'TypeScript', 'Vue']
 

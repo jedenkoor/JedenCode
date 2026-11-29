@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import type { ProfileContact } from '@/entities/profile'
-import ProfileContacts from '@/widgets/profile/ui/ProfileContacts.vue'
+import { ProfileContacts } from '@/widgets/profile'
 
 const contacts: ProfileContact[] = [
     {
