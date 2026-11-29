@@ -5,7 +5,8 @@ const PAGES = [
     { name: 'главная EN', path: '/' },
     { name: 'главная RU', path: '/ru' },
     { name: 'проекты EN', path: '/projects' },
-    { name: 'проекты RU', path: '/ru/projects' }
+    { name: 'проекты RU', path: '/ru/projects' },
+    { name: 'вход в админку', path: '/admin/login' }
 ]
 
 for (const { name, path } of PAGES) {
