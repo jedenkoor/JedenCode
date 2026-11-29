@@ -4,6 +4,7 @@ import type { AppLocale } from '@/shared/constants'
 
 /** Строка `projects` в том виде, в каком её возвращает MySQL. */
 export type ProjectRow = {
+    slug: string
     type: string
     title_en: string
     title_ru: string
@@ -45,6 +46,7 @@ export const mapProjectRow = (row: ProjectRow, locale: AppLocale): Project => {
     if (!checkIsProjectType(row.type)) throw new Error(`Unknown project type: ${row.type}`)
 
     return {
+        slug: row.slug,
         title: locale === 'ru' ? row.title_ru : row.title_en,
         description: locale === 'ru' ? row.description_ru : row.description_en,
         demo: row.demo,

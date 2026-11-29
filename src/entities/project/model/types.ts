@@ -7,6 +7,8 @@ type ProjectType = 'ecommerce' | 'corporate' | 'landing' | 'web-service'
 type LocalizedText = Record<AppLocale, string>
 
 type ProjectSource = {
+    /** Уникальный идентификатор проекта: slug из БД, годится для ключей списков */
+    slug: string
     title: LocalizedText
     description: LocalizedText
     /** Живое демо проекта */

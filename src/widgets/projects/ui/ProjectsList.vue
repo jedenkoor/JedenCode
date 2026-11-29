@@ -3,7 +3,7 @@
         <ul class="projects-list">
             <ProjectCard
                 v-for="(project, index) in filteredProjects"
-                :key="project.demo"
+                :key="project.slug"
                 :project="project"
                 :is-priority="index < EAGER_PROJECTS_COUNT"
             />

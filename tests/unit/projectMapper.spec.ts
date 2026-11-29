@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { mapProjectRow, type ProjectRow } from '../../server/repositories/projectMapper'
 
 const row: ProjectRow = {
+    slug: 'leadgid-cpa',
     type: 'corporate',
     title_en: 'Leadgid CPA',
     title_ru: 'Leadgid CPA',
@@ -34,6 +35,7 @@ describe('mapProjectRow', () => {
 
     it('сохраняет остальные поля', () => {
         expect(mapProjectRow(row, 'en')).toEqual({
+            slug: 'leadgid-cpa',
             title: 'Leadgid CPA',
             description: 'Affiliate network',
             demo: 'https://cpa.leadgid.ru/',

@@ -3,7 +3,7 @@
         <h2 class="profile-skills__title">{{ t('profile.sections.skills') }}</h2>
 
         <div class="profile-skills__groups">
-            <div v-for="group in groups" :key="group.title" class="profile-skills__group">
+            <div v-for="(group, index) in groups" :key="index" class="profile-skills__group">
                 <p class="profile-skills__group-title">{{ group.title }}</p>
                 <ul class="profile-skills__list">
                     <li v-for="item in group.items" :key="item" class="profile-skills__item">{{ item }}</li>

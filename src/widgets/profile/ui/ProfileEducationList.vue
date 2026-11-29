@@ -3,7 +3,7 @@
         <h2 class="profile-education__title">{{ t('profile.sections.education') }}</h2>
 
         <ul class="profile-education__list">
-            <li v-for="item in education" :key="item.institution" class="profile-education__item">
+            <li v-for="(item, index) in education" :key="index" class="profile-education__item">
                 {{ item.degree }}, {{ item.institution }}, {{ item.period }}
             </li>
         </ul>

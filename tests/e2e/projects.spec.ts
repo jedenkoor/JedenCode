@@ -78,6 +78,7 @@ test.describe('Проекты', () => {
         expect(ru.status()).toBe(200)
         expect(ruProjects).toHaveLength(9)
         expect(ruProjects[0].title).toBe('Leadgid Money')
+        expect(ruProjects[0].slug).toBe('leadgid-money')
 
         const en = await request.get('/api/projects?locale=en')
         expect((await en.json())).toHaveLength(9)
