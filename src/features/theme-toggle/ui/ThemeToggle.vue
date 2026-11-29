@@ -46,6 +46,7 @@ onMounted(() => {
 
 <style scoped>
 .theme-toggle {
+    --ray: 0;
     --toggle-icon-rotate: 0deg;
     --toggle-moon-transform: scale(0) translate(25%, -25%);
     --toggle-ray-offset: 0deg;
