@@ -7,6 +7,8 @@
         </main>
 
         <SiteFooter />
+
+        <ToastHost />
     </div>
 </template>
 
@@ -17,6 +19,7 @@ import { NuxtPage } from '#components'
 import { SiteHeader } from '@/widgets/header'
 import { SiteFooter } from '@/widgets/footer'
 import { useAppLocale } from '@/shared/composables'
+import { ToastHost } from '@/shared/ui/toast'
 import { SITE_OG_IMAGE_URL, SITE_URL } from './config/site'
 import { buildSiteJsonLd } from './config/seo'
 
