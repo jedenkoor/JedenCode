@@ -3,7 +3,6 @@
         class="theme-toggle"
         type="button"
         :aria-label="themeLabel"
-        :aria-pressed="isMounted ? isLightTheme : undefined"
         @click="toggleTheme"
     >
         <span class="theme-toggle__icon" aria-hidden="true">

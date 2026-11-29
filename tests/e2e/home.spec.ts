@@ -43,6 +43,20 @@ test.describe('Главная', () => {
             .toBe(!wasLight)
     })
 
+    test('подпись переключателя темы описывает действие, а не состояние', async ({ page }) => {
+        await page.goto('/')
+
+        const toggle = page.locator('.theme-toggle')
+
+        await expect(toggle).not.toHaveAttribute('aria-pressed')
+        const initialLabel = await toggle.getAttribute('aria-label')
+
+        await toggle.click()
+
+        await expect(toggle).not.toHaveAttribute('aria-pressed')
+        await expect.poll(() => toggle.getAttribute('aria-label')).not.toBe(initialLabel)
+    })
+
     test('смена темы работает без анимации при reduced motion', async ({ browser }) => {
         const context = await browser.newContext({ reducedMotion: 'reduce' })
         const page = await context.newPage()
