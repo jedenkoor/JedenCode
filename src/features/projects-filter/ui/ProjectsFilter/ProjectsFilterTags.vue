@@ -1,17 +1,20 @@
 ﻿<template>
-    <ul class="projects-filter-tags" :aria-label="t('projects.filter.stackLabel')">
-        <li class="projects-filter-tags__item" v-for="item in stacks" :key="item">
-            <label class="projects-filter-tags__label">
-                <input
-                    class="visually-hidden projects-filter-tags__input"
-                    type="checkbox"
-                    v-model="modelValue"
-                    :value="item"
-                />
-                <span class="projects-filter-tags__text">{{ item }}</span>
-            </label>
-        </li>
-    </ul>
+    <!-- role="group": у списка (role="list") имя по ARIA не поддерживается -->
+    <div role="group" :aria-label="t('projects.filter.stackLabel')">
+        <ul class="projects-filter-tags">
+            <li class="projects-filter-tags__item" v-for="item in stacks" :key="item">
+                <label class="projects-filter-tags__label">
+                    <input
+                        class="visually-hidden projects-filter-tags__input"
+                        type="checkbox"
+                        v-model="modelValue"
+                        :value="item"
+                    />
+                    <span class="projects-filter-tags__text">{{ item }}</span>
+                </label>
+            </li>
+        </ul>
+    </div>
 </template>
 
 <script setup lang="ts">

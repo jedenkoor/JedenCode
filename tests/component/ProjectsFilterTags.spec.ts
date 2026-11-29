@@ -28,6 +28,18 @@ describe('ProjectsFilterTags', () => {
         expect(checked).toEqual(['TypeScript', 'Vue'])
     })
 
+    it('объявляет группу фильтров, а не список', async () => {
+        const wrapper = await mountSuspended(ProjectsFilterTags, {
+            props: { stacks, modelValue: [] }
+        })
+        const group = wrapper.find('[role="group"]')
+
+        expect(group.exists()).toBe(true)
+        expect(group.attributes('aria-label')).toBeTruthy()
+        expect(group.find('input[type="checkbox"]').exists()).toBe(true)
+        expect(wrapper.find('ul').attributes('aria-label')).toBeUndefined()
+    })
+
     it('добавляет стек в модель при выборе', async () => {
         const wrapper = await mountSuspended(ProjectsFilterTags, {
             props: { stacks, modelValue: ['Vue'] }
