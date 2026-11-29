@@ -43,6 +43,12 @@ try {
     const sshOptions = ['-i', keyPath, '-p', port, '-o', 'StrictHostKeyChecking=accept-new', '-o', 'BatchMode=yes']
     const scpOptions = ['-i', keyPath, '-P', port, '-o', 'StrictHostKeyChecking=accept-new', '-o', 'BatchMode=yes']
 
+    // Каталог `~/tmp` для архива: scp не создаёт каталоги, поэтому на новом
+    // аккаунте загрузка падала бы с «No such file or directory».
+    execFileSync('ssh', [...sshOptions, `${user}@${host}`, 'mkdir -p tmp'], {
+        stdio: 'inherit'
+    })
+
     execFileSync('scp', [...scpOptions, archive, `${user}@${host}:${remoteArchive}`], {
         stdio: 'inherit'
     })
