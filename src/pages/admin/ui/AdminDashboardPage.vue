@@ -10,8 +10,7 @@
 
         <ul class="admin-panel__sections">
             <li class="admin-panel__section">
-                <span class="admin-panel__section-title">Проекты</span>
-                <span class="admin-panel__section-note">появится на следующем шаге</span>
+                <NuxtLink class="admin-panel__section-link" to="/admin/projects">Проекты</NuxtLink>
             </li>
             <li class="admin-panel__section">
                 <span class="admin-panel__section-title">Профиль и опыт</span>
@@ -23,6 +22,7 @@
 
 <script setup lang="ts">
 import { useHead, useSeoMeta } from '#imports'
+import { NuxtLink } from '#components'
 import { useAdminAuth } from '@/features/admin-auth'
 
 const { logout } = useAdminAuth()
@@ -102,6 +102,16 @@ useHead({
 
 .admin-panel__section-title {
     font-weight: 600;
+}
+
+.admin-panel__section-link {
+    font-weight: 600;
+
+    @media (hover: hover) {
+        &:hover {
+            color: var(--accent-text, #7aedf5);
+        }
+    }
 }
 
 .admin-panel__section-note {
