@@ -1,4 +1,4 @@
-import type { Profile } from '@/entities/profile/model/types'
+import type { Profile } from '@/entities/profile/@x/server'
 import type { AppLocale } from '@/shared/constants'
 import { getDbPool } from '../utils/db'
 import {

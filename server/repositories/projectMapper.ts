@@ -1,5 +1,5 @@
-import { PROJECT_TYPE_MESSAGE_KEYS } from '@/entities/project/model/projectTypeMessages'
-import type { Project, ProjectType } from '@/entities/project/model/types'
+import { PROJECT_TYPE_MESSAGE_KEYS } from '@/entities/project/@x/server'
+import type { Project, ProjectType } from '@/entities/project/@x/server'
 import type { AppLocale } from '@/shared/constants'
 
 /** Строка `projects` в том виде, в каком её возвращает MySQL. */

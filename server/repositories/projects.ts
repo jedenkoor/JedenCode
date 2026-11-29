@@ -1,4 +1,4 @@
-import type { Project } from '@/entities/project/model/types'
+import type { Project } from '@/entities/project/@x/server'
 import type { AppLocale } from '@/shared/constants'
 import { getDbPool } from '../utils/db'
 import { mapProjectRow, type ProjectRow } from './projectMapper'

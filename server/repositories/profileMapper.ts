@@ -6,7 +6,7 @@ import type {
     ProfileExperience,
     ProfileLanguage,
     ProfileSkillGroup
-} from '@/entities/profile/model/types'
+} from '@/entities/profile/@x/server'
 import type { AppLocale } from '@/shared/constants'
 
 export type ProfileRow = {
