@@ -49,6 +49,8 @@
         }
     },
     "profile": {
+        "loadError": "Couldn't load profile. Please refresh the page.",
+        "loading": "Loading profile…",
         "facts": {
             "experience": "Experience",
             "location": "Location",

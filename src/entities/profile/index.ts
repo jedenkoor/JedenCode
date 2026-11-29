@@ -6,4 +6,4 @@ export type {
     ProfileLanguage,
     ProfileSkillGroup
 } from './model/types'
-export { getProfile } from './model/profile'
+export { createEmptyProfile } from './model/empty'
