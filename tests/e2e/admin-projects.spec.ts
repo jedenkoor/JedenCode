@@ -1,4 +1,5 @@
-import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
+import { expect, test } from './fixtures'
+import type { APIRequestContext, Page } from '@playwright/test'
 import { TEST_ADMIN_PASSWORD } from '../helpers/adminCredentials'
 
 const PROJECT_SLUG = 'e2e-admin-project'
@@ -16,11 +17,14 @@ type AdminProject = {
 }
 
 const login = async (page: Page): Promise<void> => {
-    await page.goto('/admin/login')
-    await page.getByLabel('Пароль').fill(TEST_ADMIN_PASSWORD)
-    await page.getByRole('button', { name: 'Войти' }).click()
+    const response = await page.request.post('/api/admin/login', {
+        data: { password: TEST_ADMIN_PASSWORD }
+    })
 
-    await expect(page).toHaveURL(/\/admin$/)
+    expect(response.status()).toBe(200)
+
+    await page.goto('/admin')
+    await expect(page.getByRole('heading', { name: 'Панель управления' })).toBeVisible()
 }
 
 /** Убирает проект теста, если он остался после упавшего прогона */

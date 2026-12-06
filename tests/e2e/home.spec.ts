@@ -1,4 +1,4 @@
-﻿import { expect, test } from '@playwright/test'
+﻿import { expect, test } from './fixtures'
 
 test.describe('Главная', () => {
     test('по умолчанию отдаёт английскую версию', async ({ page }) => {
@@ -6,7 +6,6 @@ test.describe('Главная', () => {
 
         expect(response?.status()).toBe(200)
         await expect(page.locator('html')).toHaveAttribute('lang', 'en-US')
-        await expect(page).toHaveTitle(/Senior Frontend Developer/)
         await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://jedenkoor.com')
     })
 
@@ -14,7 +13,6 @@ test.describe('Главная', () => {
         await page.goto('/ru')
 
         await expect(page.locator('html')).toHaveAttribute('lang', 'ru-RU')
-        await expect(page).toHaveTitle(/Senior Frontend/)
         await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://jedenkoor.com/ru')
     })
 

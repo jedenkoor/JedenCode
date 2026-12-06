@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { TEST_ADMIN_PASSWORD } from '../helpers/adminCredentials'
 
 test.describe('Админка', () => {

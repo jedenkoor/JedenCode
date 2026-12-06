@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test.describe('Страница 404', () => {
     test('неизвестный путь отдаёт HTTP 404 и локализованную страницу', async ({ page }) => {

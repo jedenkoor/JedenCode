@@ -1,4 +1,5 @@
-import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
+import { expect, test } from './fixtures'
+import type { APIRequestContext, Page } from '@playwright/test'
 import { TEST_ADMIN_PASSWORD } from '../helpers/adminCredentials'
 
 type AdminProfileExperience = {
@@ -17,11 +18,14 @@ let originalProfile: Record<string, unknown> | undefined
 let checkIsProfileChanged = false
 
 const login = async (page: Page): Promise<void> => {
-    await page.goto('/admin/login')
-    await page.getByLabel('Пароль').fill(TEST_ADMIN_PASSWORD)
-    await page.getByRole('button', { name: 'Войти' }).click()
+    const response = await page.request.post('/api/admin/login', {
+        data: { password: TEST_ADMIN_PASSWORD }
+    })
 
-    await expect(page).toHaveURL(/\/admin$/)
+    expect(response.status()).toBe(200)
+
+    await page.goto('/admin')
+    await expect(page.getByRole('heading', { name: 'Панель управления' })).toBeVisible()
 }
 
 const fetchAdminProfile = async (request: APIRequestContext): Promise<AdminProfile> => {
