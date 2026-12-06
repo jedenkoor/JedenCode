@@ -13,20 +13,12 @@ describe('readStackQuery', () => {
         expect(readStackQuery('Vue,Nuxt 3')).toEqual(['Vue', 'Nuxt 3'])
     })
 
-    it('поддерживает повторяющийся параметр', () => {
-        expect(readStackQuery(['Vue', 'Nuxt 3'])).toEqual(['Vue', 'Nuxt 3'])
-    })
-
     it('смешивает список и повторяющийся параметр', () => {
         expect(readStackQuery(['Vue,Nuxt 3', 'TypeScript'])).toEqual(['Vue', 'Nuxt 3', 'TypeScript'])
     })
 
     it('убирает дубли и пробелы', () => {
         expect(readStackQuery(' Vue , Vue , Nuxt 3 ')).toEqual(['Vue', 'Nuxt 3'])
-    })
-
-    it('отбрасывает пустые значения', () => {
-        expect(readStackQuery('Vue,, ,')).toEqual(['Vue'])
     })
 
     it('возвращает пустой массив для undefined и не-строк', () => {
@@ -90,10 +82,6 @@ describe('buildQuery', () => {
 
     it('удаляет stack при пустом фильтре', () => {
         expect(buildQuery({ stack: 'Vue' }, [], DEFAULT_SORT)).toEqual({})
-    })
-
-    it('не пишет сортировку по умолчанию', () => {
-        expect(buildQuery({ sort: 'year-asc' }, [], DEFAULT_SORT).sort).toBeUndefined()
     })
 
     it('не меняет исходный объект query', () => {

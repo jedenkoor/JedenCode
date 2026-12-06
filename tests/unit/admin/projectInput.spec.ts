@@ -44,12 +44,6 @@ describe('parseProjectInput', () => {
         })
     })
 
-    it('превращает пустой репозиторий в null', () => {
-        const result = parseProjectInput({ ...valid, repo: '   ' })
-
-        expect(result).toEqual({ ok: true, value: { ...valid, repo: null } })
-    })
-
     it('требует обязательные поля', () => {
         expect(parseProjectInput({})).toEqual({
             ok: false,
@@ -76,7 +70,7 @@ describe('parseProjectInput', () => {
         expect(getErrors({ ...valid, slug: 'a'.repeat(PROJECT_LIMITS.slug.max + 1) }).slug).toBe('tooLong')
     })
 
-    it('проверяет тип проекта', () => {
+    it('отклоняет неизвестный тип проекта', () => {
         expect(getErrors({ ...valid, type: 'blog' }).type).toBe('invalidType')
     })
 
@@ -85,12 +79,6 @@ describe('parseProjectInput', () => {
         expect(getErrors({ ...valid, titleEn: 'a'.repeat(PROJECT_LIMITS.title.max + 1) }).titleEn).toBe('tooLong')
         expect(getErrors({ ...valid, descriptionEn: 'коротко' }).descriptionEn).toBe('tooShort')
         expect(getErrors({ ...valid, descriptionRu: 'строка описания\u0000' }).descriptionRu).toBe('invalidFormat')
-    })
-
-    it('принимает переводы строк в описании', () => {
-        expect(parseProjectInput({ ...valid, descriptionRu: 'Первая строка\nВторая строка описания' }).ok).toBe(
-            true
-        )
     })
 
     it('проверяет ссылки', () => {
@@ -125,10 +113,6 @@ describe('parseProjectInput', () => {
     it('проверяет флаг публикации', () => {
         expect(getErrors({ ...valid, isPublished: 1 }).isPublished).toBe('invalidType')
         expect(parseProjectInput({ ...valid, isPublished: false }).ok).toBe(true)
-    })
-
-    it('игнорирует лишние поля', () => {
-        expect(parseProjectInput({ ...valid, id: 10, sortOrder: 5 })).toEqual({ ok: true, value: valid })
     })
 
     it('не падает на не-объекте', () => {

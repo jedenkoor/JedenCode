@@ -114,31 +114,6 @@ describe('AdminProfileForm', () => {
         ])
         expect(wrapper.get('#profile-full-name').element).toHaveProperty('value', 'Daniil Kuzmin')
         expect(wrapper.get('#profile-experience-years').element).toHaveProperty('value', '7')
-    })
-
-    it('раскрывает вкладки с контактами и опытом', async () => {
-        const wrapper = await mountForm()
-
-        await clickTab(wrapper, 1)
-
-        expect(wrapper.get('#profile-contacts-0-kind').text()).toContain('Email')
-        expect(getActivePanel(wrapper).findAll('.admin-form-field.m-wide')).toHaveLength(1)
-
-        await clickTab(wrapper, 2)
-
-        expect(wrapper.get('#profile-experience-0-company').element).toHaveProperty(
-            'value',
-            'Elisoft'
-        )
-        expect(wrapper.find('#profile-experience-0-is-published').exists()).toBe(false)
-        expect(wrapper.find('#profile-experience-0-links-0-label').exists()).toBe(true)
-        expect(wrapper.find('#profile-experience-0-achievements-0-text-en').exists()).toBe(true)
-        expect(wrapper.get('[aria-label="Поднять Место работы 1"]').attributes('disabled')).toBeDefined()
-        expect(wrapper.get('[aria-label="Опустить Место работы 1"]').attributes('disabled')).toBeDefined()
-    })
-
-    it('раскрывает вкладки образования, языков и навыков', async () => {
-        const wrapper = await mountForm()
 
         await clickTab(wrapper, 3)
         expect(wrapper.get('#profile-education-0-degree-en').element).toHaveProperty(
@@ -164,6 +139,27 @@ describe('AdminProfileForm', () => {
         expect(getActivePanel(wrapper).findAll('.admin-form-field.m-wide').length).toBeGreaterThanOrEqual(2)
     })
 
+    it('раскрывает вкладки с контактами и опытом', async () => {
+        const wrapper = await mountForm()
+
+        await clickTab(wrapper, 1)
+
+        expect(wrapper.get('#profile-contacts-0-kind').text()).toContain('Email')
+        expect(getActivePanel(wrapper).findAll('.admin-form-field.m-wide')).toHaveLength(1)
+
+        await clickTab(wrapper, 2)
+
+        expect(wrapper.get('#profile-experience-0-company').element).toHaveProperty(
+            'value',
+            'Elisoft'
+        )
+        expect(wrapper.find('#profile-experience-0-is-published').exists()).toBe(false)
+        expect(wrapper.find('#profile-experience-0-links-0-label').exists()).toBe(true)
+        expect(wrapper.find('#profile-experience-0-achievements-0-text-en').exists()).toBe(true)
+        expect(wrapper.get('[aria-label="Поднять Место работы 1"]').attributes('disabled')).toBeDefined()
+        expect(wrapper.get('[aria-label="Опустить Место работы 1"]').attributes('disabled')).toBeDefined()
+    })
+
     it('показывает ошибку поля и счётчик на вкладке', async () => {
         const wrapper = await mountForm({
             state: 'saving',
@@ -180,13 +176,11 @@ describe('AdminProfileForm', () => {
         expect(wrapper.get('#profile-experience-0-company-error').text()).toBe(
             'Обязательное поле'
         )
-    })
 
-    it('показывает ошибку главного раздела', async () => {
-        const wrapper = await mountForm({ errors: { fullName: 'required' } })
+        const mainError = await mountForm({ errors: { fullName: 'required' } })
 
-        expect(wrapper.get('[role="alert"]').text()).toBe('Обязательное поле')
-        expect(wrapper.get('#profile-full-name').attributes('aria-invalid')).toBe('true')
+        expect(mainError.get('[role="alert"]').text()).toBe('Обязательное поле')
+        expect(mainError.get('#profile-full-name').attributes('aria-invalid')).toBe('true')
     })
 
     it('сообщает об изменении поля', async () => {
@@ -197,7 +191,7 @@ describe('AdminProfileForm', () => {
         expect(wrapper.emitted('change')?.at(-1)).toEqual(['fullName'])
     })
 
-    it('отправляет сохранение и возврат', async () => {
+    it('отправляет сохранение, возврат и блокируется при сохранении', async () => {
         const wrapper = await mountForm()
 
         await wrapper.get('form').trigger('submit')
@@ -205,14 +199,12 @@ describe('AdminProfileForm', () => {
 
         expect(wrapper.emitted('save')).toHaveLength(1)
         expect(wrapper.emitted('cancel')).toHaveLength(1)
-    })
 
-    it('блокирует форму во время сохранения', async () => {
-        const wrapper = await mountForm({ state: 'saving' })
+        const saving = await mountForm({ state: 'saving' })
 
-        expect(wrapper.get('.admin-profile-form__submit').text()).toBe('Сохраняем…')
-        expect(wrapper.get('.admin-profile-form__submit').attributes('disabled')).toBeDefined()
-        expect(wrapper.get('.admin-profile-form__cancel').attributes('disabled')).toBeDefined()
-        expect(wrapper.get('#profile-full-name').attributes('disabled')).toBeDefined()
+        expect(saving.get('.admin-profile-form__submit').text()).toBe('Сохраняем…')
+        expect(saving.get('.admin-profile-form__submit').attributes('disabled')).toBeDefined()
+        expect(saving.get('.admin-profile-form__cancel').attributes('disabled')).toBeDefined()
+        expect(saving.get('#profile-full-name').attributes('disabled')).toBeDefined()
     })
 })

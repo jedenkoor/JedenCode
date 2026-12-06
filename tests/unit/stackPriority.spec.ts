@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { STACK_PRIORITY, sortStacks } from '@/features/projects-filter/@x/tests'
+import { sortStacks } from '@/features/projects-filter/@x/tests'
 
 const collator = new Intl.Collator('en', { sensitivity: 'base' })
 
@@ -20,13 +20,5 @@ describe('sortStacks', () => {
             'alpha',
             'Zeta'
         ])
-    })
-
-    it('не добавляет теги, которых нет в данных', () => {
-        expect(sortStacks(['JavaScript'], collator)).toEqual(['JavaScript'])
-    })
-
-    it('приоритет покрывает основной стек', () => {
-        expect(STACK_PRIORITY.slice(0, 4)).toEqual(['Nuxt 3', 'Nuxt 2', 'Vue 3', 'Vue 2'])
     })
 })

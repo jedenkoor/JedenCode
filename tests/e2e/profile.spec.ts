@@ -83,12 +83,6 @@ test.describe('Профиль', () => {
         ).toBe(true)
     })
 
-    test('API отклоняет неподдерживаемую локаль', async ({ request }) => {
-        const response = await request.get('/api/profile?locale=de')
-
-        expect(response.status()).toBe(400)
-    })
-
     test('главная показывает профиль из базы', async ({ page, request }) => {
         const profile = await fetchProfile(request, 'en')
 

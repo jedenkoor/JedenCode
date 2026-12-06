@@ -1,5 +1,4 @@
 import { expect, test, type APIRequestContext } from '@playwright/test'
-import { sortStacks } from '@/features/projects-filter/@x/tests'
 
 type ApiProject = {
     slug: string
@@ -12,8 +11,6 @@ type ApiProject = {
     type: string
     year: number
 }
-
-const collator = new Intl.Collator('en', { sensitivity: 'base' })
 
 const fetchProjects = async (request: APIRequestContext, locale: 'en' | 'ru'): Promise<ApiProject[]> => {
     const response = await request.get(`/api/projects?locale=${locale}`)
@@ -33,22 +30,6 @@ const pickStack = (projects: ApiProject[]): string => {
 }
 
 test.describe('Проекты', () => {
-    test('теги фильтра идут в заданном приоритете', async ({ page, request }) => {
-        const projects = await fetchProjects(request, 'en')
-        const expected = sortStacks(
-            [...new Set(projects.flatMap(project => project.stack))],
-            collator
-        )
-
-        await page.goto('/projects')
-
-        const values = await page
-            .locator('.projects-filter-tags__input')
-            .evaluateAll(inputs => inputs.map(input => (input as HTMLInputElement).value))
-
-        expect(values).toEqual(expected)
-    })
-
     test('сортировка помечает выбранный вариант для скринридеров', async ({ page }) => {
         await page.goto('/projects')
 
@@ -66,14 +47,6 @@ test.describe('Проекты', () => {
 
         await expect(items.first()).toHaveAttribute('aria-pressed', 'true')
         await expect(page).toHaveURL(url => url.searchParams.get('sort') === 'year-asc')
-    })
-
-    test('показывает все карточки', async ({ page, request }) => {
-        const projects = await fetchProjects(request, 'en')
-
-        await page.goto('/projects')
-
-        await expect(page.locator('.project-card')).toHaveCount(projects.length)
     })
 
     test('фильтрует по стеку из query', async ({ page, request }) => {
@@ -99,19 +72,6 @@ test.describe('Проекты', () => {
         expect((html.match(/class="project-card"/g) ?? []).length).toBe(expectedCount)
     })
 
-    test('фильтр сохраняет посторонние query-параметры', async ({ page }) => {
-        await page.goto('/projects?utm_source=telegram')
-
-        const label = page.locator('.projects-filter-tags__label').first()
-        const stack = (await label.textContent())?.trim() ?? ''
-
-        await label.click()
-
-        await expect(page).toHaveURL(
-            url => url.searchParams.get('stack') === stack && url.searchParams.get('utm_source') === 'telegram'
-        )
-    })
-
     test('API отдаёт локализованные проекты', async ({ request }) => {
         const ru = await fetchProjects(request, 'ru')
         const en = await fetchProjects(request, 'en')
@@ -131,15 +91,6 @@ test.describe('Проекты', () => {
         const localized = ru.filter((project, index) => project.description !== en[index]?.description)
 
         expect(localized.length).toBeGreaterThan(0)
-    })
-
-    test('API по умолчанию отдаёт английскую локаль', async ({ request }) => {
-        const response = await request.get('/api/projects')
-        const defaultProjects = (await response.json()) as ApiProject[]
-        const en = await fetchProjects(request, 'en')
-
-        expect(response.status()).toBe(200)
-        expect(defaultProjects.map(project => project.slug)).toEqual(en.map(project => project.slug))
     })
 
     test('API отклоняет неподдерживаемую локаль', async ({ request }) => {

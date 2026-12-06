@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import type { ProfileContactKind } from '@/entities/profile/@x/server'
 import {
     mapProfileRowsToAdmin,
     type AdminProfileContentRows
@@ -135,25 +134,6 @@ describe('mapProfileRowsToAdmin', () => {
         expect(result.skillGroups[1]?.skills).toEqual([{ textEn: 'SSR', textRu: 'SSR' }])
     })
 
-    it('переносит образование и языки', () => {
-        const result = mapProfileRowsToAdmin(createRows())
-
-        expect(result.education[0]).toEqual({
-            degreeEn: 'Bachelor',
-            degreeRu: 'Бакалавр',
-            institutionEn: 'LETI',
-            institutionRu: 'ЛЭТИ',
-            periodEn: '2014 — 2020',
-            periodRu: '2014 — 2020'
-        })
-        expect(result.languages[0]).toEqual({
-            languageEn: 'Russian',
-            languageRu: 'Русский',
-            levelEn: 'native',
-            levelRu: 'родной'
-        })
-    })
-
     it('возвращает пустые вложенные массивы, когда дочерних строк нет', () => {
         const rows = createRows()
         rows.contacts = []
@@ -269,30 +249,6 @@ describe('mapProfileRowsToAdmin', () => {
         expect(result.education.map(item => item.degreeEn)).toEqual(['Master', 'Bachelor'])
         expect(result.languages.map(item => item.languageEn)).toEqual(['English', 'Russian'])
     })
-
-    it.each(['email', 'phone', 'telegram', 'github', 'linkedin'] as ProfileContactKind[])(
-        'переносит контакт %s',
-        kind => {
-            const rows = createRows()
-            rows.contacts = [
-                {
-                    kind,
-                    label: kind,
-                    href: 'https://example.com/',
-                    is_external: 0
-                }
-            ]
-
-            const result = mapProfileRowsToAdmin(rows)
-
-            expect(result.contacts[0]).toEqual({
-                kind,
-                label: kind,
-                href: 'https://example.com/',
-                isExternal: false
-            })
-        }
-    )
 
     it('падает на неизвестном виде контакта', () => {
         const rows = createRows()

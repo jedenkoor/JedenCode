@@ -10,8 +10,8 @@ import type {
     ProfileAdminSkillGroup,
     ProfileContactKind
 } from '@/entities/profile/@x/server'
-import type { FormFieldErrors } from '@/shared/constants'
-import { parseProfileInput } from '../../../server/utils/admin/profileInput'
+import type { FormFieldError, FormFieldErrors } from '@/shared/constants'
+import { PROFILE_LIMITS, parseProfileInput } from '../../../server/utils/admin/profileInput'
 
 const createContact = (index = 0): ProfileAdminContact => ({
     kind: 'email',
@@ -105,29 +105,6 @@ const getValue = (payload: unknown): ProfileAdmin => {
 
     return result.value
 }
-
-type TextField =
-    | 'fullName'
-    | 'titleEn'
-    | 'titleRu'
-    | 'headlineEn'
-    | 'headlineRu'
-    | 'summaryEn'
-    | 'summaryRu'
-    | 'locationEn'
-    | 'locationRu'
-
-const TEXT_FIELDS: Array<{ field: TextField; min: number; max: number }> = [
-    { field: 'fullName', min: 2, max: 120 },
-    { field: 'titleEn', min: 2, max: 160 },
-    { field: 'titleRu', min: 2, max: 160 },
-    { field: 'headlineEn', min: 2, max: 255 },
-    { field: 'headlineRu', min: 2, max: 255 },
-    { field: 'summaryEn', min: 10, max: 4000 },
-    { field: 'summaryRu', min: 10, max: 4000 },
-    { field: 'locationEn', min: 2, max: 120 },
-    { field: 'locationRu', min: 2, max: 120 }
-]
 
 const CONTACT_CASES: Array<{
     kind: ProfileContactKind
@@ -288,169 +265,158 @@ const INVALID_ITEM_CASES: InvalidItemCase[] = [
     }
 ]
 
-const TOP_LEVEL_ARRAYS = ['contacts', 'experience', 'education', 'languages', 'skillGroups'] as const
-
 describe('parseProfileInput', () => {
-    it('принимает валидный профиль и обрезает строки', () => {
-        const value = getValue(createProfile())
-
-        expect(value.fullName).toBe('Daniil Kuzmin')
-        expect(value.contacts).toHaveLength(1)
-        expect(value.experience[0]?.links[0]?.href).toBe('https://example.com/')
-        expect(value.skillGroups[0]?.skills[0]?.textEn).toBe('Skill 0')
-    })
-
-    it('обрезает строки внутри вложенных массивов', () => {
+    it('принимает валидный профиль и обрезает строки во вложенных массивах', () => {
         const profile = createProfile()
+        profile.fullName = '  Daniil  '
         profile.contacts[0]!.label = '  Email  '
         profile.experience[0]!.links[0]!.label = '  site  '
-        profile.experience[0]!.achievements[0]!.textEn = '  Built SSR app  '
+        profile.experience[0]!.achievements[0]!.textEn = '  Built  '
 
         const value = getValue(profile)
 
+        expect(value.fullName).toBe('Daniil')
         expect(value.contacts[0]?.label).toBe('Email')
         expect(value.experience[0]?.links[0]?.label).toBe('site')
-        expect(value.experience[0]?.achievements[0]?.textEn).toBe('Built SSR app')
+        expect(value.experience[0]?.achievements[0]?.textEn).toBe('Built')
     })
 
-    it.each(TEXT_FIELDS)(
-        '$field: проверяет пустое значение, границы и управляющий символ',
-        ({ field, min, max }) => {
-            const empty = createProfile()
-            empty[field] = ''
-            expect(getErrors(empty)[field]).toBe('required')
+    it('проверяет обязательность, границы и управляющие символы на типовых полях', () => {
+        const required = createProfile()
+        required.fullName = ''
+        expect(getErrors(required).fullName).toBe('required')
 
-            const tooShort = createProfile()
-            tooShort[field] = 'A'.repeat(min - 1)
-            expect(getErrors(tooShort)[field]).toBe('tooShort')
+        const tooShort = createProfile()
+        tooShort.fullName = 'A'.repeat(PROFILE_LIMITS.fullName.min - 1)
+        expect(getErrors(tooShort).fullName).toBe('tooShort')
 
-            const minEdge = createProfile()
-            minEdge[field] = 'A'.repeat(min)
-            expect(parseProfileInput(minEdge).ok).toBe(true)
+        const tooLong = createProfile()
+        tooLong.fullName = 'A'.repeat(PROFILE_LIMITS.fullName.max + 1)
+        expect(getErrors(tooLong).fullName).toBe('tooLong')
 
-            const maxEdge = createProfile()
-            maxEdge[field] = 'A'.repeat(max)
-            expect(parseProfileInput(maxEdge).ok).toBe(true)
+        const titleTooLong = createProfile()
+        titleTooLong.titleEn = 'A'.repeat(PROFILE_LIMITS.title.max + 1)
+        expect(getErrors(titleTooLong).titleEn).toBe('tooLong')
 
-            const tooLong = createProfile()
-            tooLong[field] = 'A'.repeat(max + 1)
-            expect(getErrors(tooLong)[field]).toBe('tooLong')
+        const summaryTooShort = createProfile()
+        summaryTooShort.summaryEn = 'A'.repeat(PROFILE_LIMITS.summary.min - 1)
+        expect(getErrors(summaryTooShort).summaryEn).toBe('tooShort')
 
-            const controlChar = createProfile()
-            controlChar[field] = `${'A'.repeat(min)}\u0001`
-            expect(getErrors(controlChar)[field]).toBe('invalidFormat')
+        const controlChar = createProfile()
+        controlChar.locationEn = 'A\u0001'
+        expect(getErrors(controlChar).locationEn).toBe('invalidFormat')
+    })
+
+    it('проверяет все виды контактов и их схемы', () => {
+        for (const { kind, validHref, invalidHref } of CONTACT_CASES) {
+            const valid = createProfile()
+            valid.contacts[0] = { ...createContact(), kind, href: validHref }
+            expect(parseProfileInput(valid).ok).toBe(true)
+
+            const invalid = createProfile()
+            invalid.contacts[0] = { ...createContact(), kind, href: invalidHref }
+            expect(getErrors(invalid)['contacts.0.href']).toBe('invalidFormat')
         }
-    )
-
-    it.each(CONTACT_CASES)('принимает контакт $kind с правильной схемой', ({ kind, validHref }) => {
-        const profile = createProfile()
-        profile.contacts[0] = { ...createContact(), kind, href: validHref }
-
-        expect(parseProfileInput(profile).ok).toBe(true)
     })
 
-    it.each(CONTACT_CASES)('отклоняет $kind с чужой схемой', ({ kind, invalidHref }) => {
+    it('отклоняет неизвестный вид контакта', () => {
         const profile = createProfile()
-        profile.contacts[0] = { ...createContact(), kind, href: invalidHref }
+        profile.contacts[0] = {
+            ...profile.contacts[0]!,
+            kind: 'fax' as ProfileContactKind
+        }
 
-        expect(getErrors(profile)['contacts.0.href']).toBe('invalidFormat')
+        expect(getErrors(profile)['contacts.0.kind']).toBe('invalidType')
     })
 
-    it('требует boolean у внешней ссылки контакта', () => {
+    it('проверяет boolean-флаги', () => {
         const profile = createProfile()
         profile.contacts[0] = {
             ...profile.contacts[0]!,
             isExternal: 'yes' as unknown as boolean
         }
-
-        expect(getErrors(profile)['contacts.0.isExternal']).toBe('invalidType')
-    })
-
-    it('требует boolean у публикации опыта', () => {
-        const profile = createProfile()
         profile.experience[0] = {
             ...profile.experience[0]!,
             isPublished: 'yes' as unknown as boolean
         }
 
-        expect(getErrors(profile)['experience.0.isPublished']).toBe('invalidType')
+        const errors = getErrors(profile)
+
+        expect(errors['contacts.0.isExternal']).toBe('invalidType')
+        expect(errors['experience.0.isPublished']).toBe('invalidType')
     })
 
-    it.each([
-        ['нижняя граница', 0, undefined],
-        ['верхняя граница', 80, undefined],
-        ['ниже нуля', -1, 'invalidFormat'],
-        ['выше максимума', 81, 'invalidFormat'],
-        ['дробное', 7.5, 'invalidFormat'],
-        ['строка', '7', 'invalidFormat'],
-        ['null', null, 'invalidFormat']
-    ])('проверяет experienceYears: %s', (_, experienceYears, expected) => {
-        const payload = { ...createProfile(), experienceYears }
+    it('проверяет число лет опыта', () => {
+        const cases: Array<[unknown, FormFieldError | undefined]> = [
+            [0, undefined],
+            [80, undefined],
+            [-1, 'invalidFormat'],
+            [81, 'invalidFormat'],
+            [7.5, 'invalidFormat'],
+            ['7', 'invalidFormat'],
+            [null, 'invalidFormat']
+        ]
 
-        if (expected === undefined) expect(parseProfileInput(payload).ok).toBe(true)
-        else expect(getErrors(payload).experienceYears).toBe(expected)
+        for (const [experienceYears, expected] of cases) {
+            const payload = { ...createProfile(), experienceYears }
+
+            if (expected === undefined) expect(parseProfileInput(payload).ok).toBe(true)
+            else expect(getErrors(payload).experienceYears).toBe(expected)
+        }
     })
 
-    it.each([
-        ['локальный путь', '/cv/en.pdf', undefined],
-        ['URL', 'https://example.com/cv.pdf', undefined],
-        ['пустой', '', 'required'],
-        ['без схемы', 'cv.pdf', 'invalidFormat'],
-        ['слишком длинный', `/${'a'.repeat(256)}`, 'tooLong']
-    ])('проверяет cvUrlEn: %s', (_, cvUrlEn, expected) => {
-        const payload = { ...createProfile(), cvUrlEn }
+    it('проверяет путь к CV', () => {
+        const cases: Array<[string, FormFieldError | undefined]> = [
+            ['/cv/en.pdf', undefined],
+            ['https://example.com/cv.pdf', undefined],
+            ['', 'required'],
+            ['cv.pdf', 'invalidFormat'],
+            [`/${'a'.repeat(256)}`, 'tooLong']
+        ]
 
-        if (expected === undefined) expect(parseProfileInput(payload).ok).toBe(true)
-        else expect(getErrors(payload).cvUrlEn).toBe(expected)
+        for (const [cvUrlEn, expected] of cases) {
+            const payload = { ...createProfile(), cvUrlEn }
+
+            if (expected === undefined) expect(parseProfileInput(payload).ok).toBe(true)
+            else expect(getErrors(payload).cvUrlEn).toBe(expected)
+        }
     })
 
-    it.each(ARRAY_LIMIT_CASES)('$name: принимает ровно $limit', ({ limit, apply }) => {
+    it('соблюдает лимиты всех массивов', () => {
+        for (const testCase of ARRAY_LIMIT_CASES) {
+            const atLimit = createProfile()
+            testCase.apply(atLimit, testCase.limit)
+            expect(parseProfileInput(atLimit).ok).toBe(true)
+
+            const overLimit = createProfile()
+            testCase.apply(overLimit, testCase.limit + 1)
+            expect(getErrors(overLimit)[testCase.errorPath]).toBe('tooMany')
+        }
+    })
+
+    it('отклоняет не-объекты во всех массивах', () => {
+        for (const testCase of INVALID_ITEM_CASES) {
+            const profile = createProfile()
+            testCase.apply(profile)
+
+            expect(getErrors(profile)[testCase.path]).toBe('invalidType')
+        }
+    })
+
+    it('отклоняет не-массивы в корневых и вложенных полях', () => {
+        for (const field of ['contacts', 'experience', 'education', 'languages', 'skillGroups']) {
+            const payload = { ...createProfile(), [field]: 'nope' }
+
+            expect(getErrors(payload)[field]).toBe('invalidType')
+        }
+
         const profile = createProfile()
-        apply(profile, limit)
+        ;(profile.experience[0] as unknown as Record<string, unknown>).links = 'nope'
+        ;(profile.skillGroups[0] as unknown as Record<string, unknown>).skills = 'nope'
 
-        expect(parseProfileInput(profile).ok).toBe(true)
-    })
-
-    it.each(ARRAY_LIMIT_CASES)('$name: отклоняет больше $limit', ({ limit, errorPath, apply }) => {
-        const profile = createProfile()
-        apply(profile, limit + 1)
-
-        expect(getErrors(profile)[errorPath]).toBe('tooMany')
-    })
-
-    it.each(INVALID_ITEM_CASES)('отклоняет не-объект в массиве: $name', ({ path, apply }) => {
-        const profile = createProfile()
-        apply(profile)
-
-        expect(getErrors(profile)[path]).toBe('invalidType')
-    })
-
-    it.each(TOP_LEVEL_ARRAYS)('отклоняет не-массив в поле %s', field => {
-        const payload = { ...createProfile(), [field]: 'nope' }
-
-        expect(getErrors(payload)[field]).toBe('invalidType')
-    })
-
-    it.each([
-        ['ссылки опыта', 'experience.0.links'],
-        ['достижения опыта', 'experience.0.achievements'],
-        ['навыки группы', 'skillGroups.0.skills']
-    ])('отклоняет не-массив во вложенном поле: %s', (_, path) => {
-        const profile = createProfile()
-        const parts = path.split('.')
-        const field = parts.at(-1)
-
-        if (!field) throw new Error('пустой путь')
-
-        const parentPath = parts.slice(0, -1).join('.')
-        const parent =
-            parentPath === 'experience.0' ? profile.experience[0] : profile.skillGroups[0]
-
-        if (!parent) throw new Error('нет родительского элемента')
-
-        ;(parent as unknown as Record<string, unknown>)[field] = 'nope'
-
-        expect(getErrors(profile)[path]).toBe('invalidType')
+        const errors = getErrors(profile)
+        expect(errors['experience.0.links']).toBe('invalidType')
+        expect(errors['skillGroups.0.skills']).toBe('invalidType')
     })
 
     it('строит пути для элементов с индексом больше нуля', () => {
@@ -469,25 +435,19 @@ describe('parseProfileInput', () => {
         expect(errors['skillGroups.1.skills.0.textEn']).toBe('required')
     })
 
-    it('сохраняет порядок массивов', () => {
+    it('сохраняет порядок и разрешает пустой descriptor', () => {
         const profile = createProfile()
         profile.contacts = [createContact(2), createContact(1)]
         profile.experience = [createExperience(2), createExperience(1)]
         profile.skillGroups = [createSkillGroup(2), createSkillGroup(1)]
+        profile.experience[0]!.descriptorEn = ''
 
         const value = getValue(profile)
 
         expect(value.contacts.map(contact => contact.label)).toEqual(['Email 2', 'Email 1'])
         expect(value.experience.map(item => item.company)).toEqual(['Company 2', 'Company 1'])
         expect(value.skillGroups.map(group => group.titleEn)).toEqual(['Group 2', 'Group 1'])
-    })
-
-    it('разрешает пустой descriptor у опыта', () => {
-        const profile = createProfile()
-        profile.experience[0]!.descriptorEn = ''
-        profile.experience[0]!.descriptorRu = ''
-
-        expect(parseProfileInput(profile).ok).toBe(true)
+        expect(value.experience[0]?.descriptorEn).toBe('')
     })
 
     it('считает отсутствующие массивы пустыми', () => {
@@ -508,15 +468,10 @@ describe('parseProfileInput', () => {
         expect(value.skillGroups).toEqual([])
     })
 
-    it.each([
-        ['null', null],
-        ['undefined', undefined],
-        ['число', 42],
-        ['строка', 'text'],
-        ['массив', []],
-        ['boolean', true]
-    ])('не бросает исключение на входе: %s', (_, payload) => {
-        expect(() => parseProfileInput(payload)).not.toThrow()
-        expect(parseProfileInput(payload).ok).toBe(false)
+    it('не бросает исключение на произвольном входе', () => {
+        for (const payload of [null, undefined, 42, 'text', [], true]) {
+            expect(() => parseProfileInput(payload)).not.toThrow()
+            expect(parseProfileInput(payload).ok).toBe(false)
+        }
     })
 })

@@ -26,39 +26,23 @@ const contacts: ProfileContact[] = [
 ]
 
 describe('ProfileContacts', () => {
-    it('ставит ссылку на CV первой и помечает её на скачивание', async () => {
+    it('ставит CV первым и различает внешние и внутренние ссылки', async () => {
         const wrapper = await mountSuspended(ProfileContacts, {
             props: { cvUrl: '/cv/daniil-kuzmin-frontend-developer-en.pdf', contacts }
         })
-        const cvLink = wrapper.findAll('a')[0]!
+        const links = wrapper.findAll('a')
+        const cvLink = links[0]!
 
         expect(cvLink.attributes('href')).toBe('/cv/daniil-kuzmin-frontend-developer-en.pdf')
         expect(cvLink.attributes('download')).toBeDefined()
-        expect(cvLink.text().trim()).not.toBe('')
-    })
-
-    it('выводит все контакты с правильными ссылками', async () => {
-        const wrapper = await mountSuspended(ProfileContacts, {
-            props: { cvUrl: '/cv/cv.pdf', contacts }
-        })
-        const links = wrapper.findAll('a').slice(1)
-
-        expect(links.map(link => link.attributes('href'))).toEqual([
+        expect(links.slice(1).map(link => link.attributes('href'))).toEqual([
             'mailto:dev@example.com',
             'tel:+79000000000',
             'https://github.com/example'
         ])
-    })
-
-    it('открывает внешние ссылки в новой вкладке, внутренние — нет', async () => {
-        const wrapper = await mountSuspended(ProfileContacts, {
-            props: { cvUrl: '/cv/cv.pdf', contacts }
-        })
-        const links = wrapper.findAll('a').slice(1)
-
-        expect(links[0]!.attributes('target')).toBeUndefined()
         expect(links[1]!.attributes('target')).toBeUndefined()
-        expect(links[2]!.attributes('target')).toBe('_blank')
-        expect(links[2]!.attributes('rel')).toBe('noopener noreferrer')
+        expect(links[2]!.attributes('target')).toBeUndefined()
+        expect(links[3]!.attributes('target')).toBe('_blank')
+        expect(links[3]!.attributes('rel')).toBe('noopener noreferrer')
     })
 })

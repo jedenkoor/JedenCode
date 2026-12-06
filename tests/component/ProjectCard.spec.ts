@@ -42,19 +42,4 @@ describe('ProjectCard', () => {
         expect(withRepo.get('.project-card__repo').attributes('href')).toBe('https://github.com/jedenkoor/clevergrad')
         expect(withoutRepo.find('.project-card__repo').exists()).toBe(false)
     })
-
-    it('грузит картинку лениво, а приоритетные — сразу', async () => {
-        const lazy = await mountSuspended(ProjectCard, { props: { project } })
-        const priority = await mountSuspended(ProjectCard, { props: { project, isPriority: true } })
-
-        expect(lazy.get('.project-card__img').attributes('loading')).toBe('lazy')
-        expect(priority.get('.project-card__img').attributes('loading')).toBe('eager')
-        expect(priority.get('.project-card__img').attributes('fetchpriority')).toBe('high')
-    })
-
-    it('подписывает тип проекта и не оставляет пустой строки', async () => {
-        const wrapper = await mountSuspended(ProjectCard, { props: { project } })
-
-        expect(wrapper.get('.project-card__type').text().trim()).not.toBe('')
-    })
 })

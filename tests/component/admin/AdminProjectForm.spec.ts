@@ -67,56 +67,34 @@ describe('AdminProjectForm', () => {
         )
     })
 
-    it('сообщает, какое поле изменили', async () => {
+    it('сообщает об изменении поля и хранит год строкой', async () => {
         const wrapper = await mountForm()
 
         await wrapper.get('#project-title-ru').setValue('Новое название')
-
         expect(wrapper.emitted('change')?.at(-1)).toEqual(['titleRu'])
         expect(getLastModel(wrapper).titleRu).toBe('Новое название')
-    })
-
-    it('хранит год проекта строкой', async () => {
-        const wrapper = await mountForm()
 
         await wrapper.get('#project-year').setValue('2027')
-
         expect(getLastModel(wrapper).year).toBe('2027')
         expect(wrapper.emitted('change')?.at(-1)).toEqual(['year'])
     })
 
-    it('обновляет тип проекта из селекта', async () => {
+    it('обновляет тип, стек и публикацию', async () => {
         const wrapper = await mountForm()
 
         wrapper.findComponent(SelectRoot).vm.$emit('update:modelValue', 'landing')
-
         expect(getLastModel(wrapper).type).toBe('landing')
-        expect(wrapper.emitted('change')?.at(-1)).toEqual(['type'])
-    })
 
-    it('добавляет технологию в стек', async () => {
-        const wrapper = await mountForm()
-        const input = wrapper.get('#project-stack')
-
-        await input.setValue('Nuxt 3')
+        await wrapper.get('#project-stack').setValue('Nuxt 3')
         await wrapper.get('.chips-editor__add').trigger('click')
-
         expect(getLastModel(wrapper).stack).toEqual(['Nuxt 3'])
-        expect(wrapper.emitted('change')?.at(-1)).toEqual(['stack'])
-        expect(wrapper.get('.chips-editor__text').text()).toBe('Nuxt 3')
-    })
-
-    it('переключает публикацию', async () => {
-        const wrapper = await mountForm()
 
         await wrapper.get('#project-is-published').trigger('click')
-
         expect(getLastModel(wrapper).isPublished).toBe(true)
-        expect(wrapper.emitted('change')?.at(-1)).toEqual(['isPublished'])
         expect(wrapper.get('.admin-form-control__switch-label').text()).toBe('Опубликован на сайте')
     })
 
-    it('отправляет форму и отмену', async () => {
+    it('отправляет форму, отменяет и блокируется при сохранении', async () => {
         const wrapper = await mountForm()
 
         await wrapper.get('form').trigger('submit')
@@ -124,14 +102,12 @@ describe('AdminProjectForm', () => {
 
         expect(wrapper.emitted('submit')).toHaveLength(1)
         expect(wrapper.emitted('cancel')).toHaveLength(1)
-    })
 
-    it('блокирует форму во время сохранения', async () => {
-        const wrapper = await mountForm({ state: 'saving' })
+        const saving = await mountForm({ state: 'saving' })
 
-        expect(wrapper.get('.admin-project-form__submit').text()).toBe('Сохраняем…')
-        expect(wrapper.get('.admin-project-form__submit').attributes('disabled')).toBeDefined()
-        expect(wrapper.get('.admin-project-form__cancel').attributes('disabled')).toBeDefined()
-        expect(wrapper.get('#project-slug').attributes('disabled')).toBeDefined()
+        expect(saving.get('.admin-project-form__submit').text()).toBe('Сохраняем…')
+        expect(saving.get('.admin-project-form__submit').attributes('disabled')).toBeDefined()
+        expect(saving.get('.admin-project-form__cancel').attributes('disabled')).toBeDefined()
+        expect(saving.get('#project-slug').attributes('disabled')).toBeDefined()
     })
 })

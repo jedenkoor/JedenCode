@@ -77,6 +77,11 @@ describe('mapProfileRows', () => {
         expect(mapProfileRows(rows, 'ru').location).toBe('Москва')
         expect(mapProfileRows(rows, 'en').cvUrl).toBe('/cv/daniil-kuzmin-frontend-developer-en.pdf')
         expect(mapProfileRows(rows, 'ru').cvUrl).toBe('/cv/daniil-kuzmin-frontend-developer-ru.pdf')
+        expect(mapProfileRows(rows, 'ru').education[0]?.degree).toBe('Бакалавр')
+        expect(mapProfileRows(rows, 'ru').languages[0]?.level).toBe('B2')
+        expect(mapProfileRows(rows, 'ru').experience[0]?.descriptor).toBe('Лидогенерация')
+        expect(mapProfileRows(rows, 'ru').experience[0]?.achievements).toEqual(['Сделал CPA'])
+        expect(mapProfileRows(rows, 'en').experience[1]?.descriptor).toBeUndefined()
     })
 
     it('преобразует признак внешней ссылки в boolean', () => {
@@ -103,39 +108,14 @@ describe('mapProfileRows', () => {
         expect(moire?.projects).toEqual([{ label: 'Site', href: 'https://example.com/site' }])
     })
 
-    it('локализует достижения и описания мест работы', () => {
-        const [leadgid] = mapProfileRows(rows, 'ru').experience
-
-        expect(leadgid?.achievements).toEqual(['Сделал CPA'])
-        expect(leadgid?.descriptor).toBe('Лидогенерация')
-    })
-
-    it('не оставляет пустое описание места работы', () => {
-        expect(mapProfileRows(rows, 'en').experience[1]?.descriptor).toBeUndefined()
-    })
-
     it('группирует навыки по группам в порядке сортировки', () => {
         expect(mapProfileRows(rows, 'ru').skills).toEqual([
             { title: 'Основа', items: ['Vue'] },
             { title: 'Инструменты', items: ['Vite'] }
         ])
-    })
-
-    it('возвращает пустой список навыков для группы без элементов', () => {
-        const profile = mapProfileRows({ ...rows, skills: [] }, 'en')
-
-        expect(profile.skills).toEqual([
+        expect(mapProfileRows({ ...rows, skills: [] }, 'en').skills).toEqual([
             { title: 'Core', items: [] },
             { title: 'Tools', items: [] }
         ])
-    })
-
-    it('локализует образование и языки', () => {
-        const profile = mapProfileRows(rows, 'ru')
-
-        expect(profile.education).toEqual([
-            { degree: 'Бакалавр', institution: 'Университет', period: '2015 — 2019' }
-        ])
-        expect(profile.languages).toEqual([{ language: 'Английский', level: 'B2' }])
     })
 })

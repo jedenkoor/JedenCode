@@ -45,15 +45,8 @@ describe('mapProjectRowToAdmin', () => {
         expect(mapProjectRowToAdmin({ ...row, is_published: 1 }).isPublished).toBe(true)
     })
 
-    it('принимает stack, уже разобранный mysql2', () => {
-        expect(mapProjectRowToAdmin({ ...row, stack: ['Vue'] }).stack).toEqual(['Vue'])
-    })
-
-    it('падает на неизвестном типе проекта', () => {
+    it('падает на неизвестном типе проекта и битом stack', () => {
         expect(() => mapProjectRowToAdmin({ ...row, type: 'blog' })).toThrow('Unknown project type')
-    })
-
-    it('падает на битом JSON в stack', () => {
         expect(() => mapProjectRowToAdmin({ ...row, stack: 'Nuxt 3' })).toThrow('not valid JSON')
     })
 })

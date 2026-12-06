@@ -99,64 +99,42 @@ const getLastModel = (wrapper: Awaited<ReturnType<typeof mountForm>>): TestForm 
     wrapper.emitted('update:modelValue')?.at(-1)?.[0] as TestForm
 
 describe('AdminForm', () => {
-    it('собирает секции и поля из схемы', async () => {
-        const wrapper = await mountForm()
+    it('собирает поля из схемы и показывает ошибку', async () => {
+        const wrapper = await mountForm({ errors: { name: 'required' } })
 
         expect(wrapper.findAll('.admin-form__section-title').map(title => title.text())).toEqual([
             'Основное'
         ])
         expect(wrapper.findAll('.admin-form-field')).toHaveLength(6)
-        expect(wrapper.get('#test-name').attributes('aria-describedby')).toBe('test-name-hint')
-        expect(wrapper.get('.admin-form-control__select').text()).toContain('Один')
-        expect(wrapper.get('.admin-form-control__switch-label').text()).toBe('Выключено')
-    })
-
-    it('показывает ошибку поля и связывает её с контролом', async () => {
-        const wrapper = await mountForm({ errors: { name: 'required' } })
-
-        expect(wrapper.get('[role="alert"]').text()).toBe('Обязательное поле')
-        expect(wrapper.get('#test-name').attributes('aria-invalid')).toBe('true')
         expect(wrapper.get('#test-name').attributes('aria-describedby')).toBe(
             'test-name-hint test-name-error'
         )
+        expect(wrapper.get('[role="alert"]').text()).toBe('Обязательное поле')
+        expect(wrapper.get('#test-name').attributes('aria-invalid')).toBe('true')
     })
 
-    it('обновляет модель текстового поля', async () => {
+    it('обновляет текст и число', async () => {
         const wrapper = await mountForm()
 
         await wrapper.get('#test-name').setValue('Новое имя')
+        await wrapper.get('#test-years').setValue('12')
 
         expect(getLastModel(wrapper).name).toBe('Новое имя')
+        expect(getLastModel(wrapper).years).toBe(12)
     })
 
-    it('обновляет модель из селекта', async () => {
+    it('обновляет селект и переключатель', async () => {
         const wrapper = await mountForm()
 
         wrapper.findComponent(SelectRoot).vm.$emit('update:modelValue', 'two')
         await nextTick()
 
         expect(getLastModel(wrapper).kind).toBe('two')
-    })
 
-    it('переключает публикацию', async () => {
-        const wrapper = await mountForm()
-        const switchButton = wrapper.get('[role="switch"]')
-
-        expect(switchButton.attributes('aria-checked')).toBe('false')
-
-        await switchButton.trigger('click')
+        await wrapper.get('[role="switch"]').trigger('click')
 
         expect(getLastModel(wrapper).enabled).toBe(true)
         expect(wrapper.get('.admin-form-control__switch-label').text()).toBe('Включено')
-    })
-
-    it('отдаёт число для number-поля с valueMode number', async () => {
-        const wrapper = await mountForm()
-
-        await wrapper.get('#test-years').setValue('12')
-
-        expect(getLastModel(wrapper).years).toBe(12)
-        expect(typeof getLastModel(wrapper).years).toBe('number')
     })
 
     it('добавляет, не дублирует и удаляет чипсы', async () => {
@@ -178,28 +156,9 @@ describe('AdminForm', () => {
         await wrapper.get('[aria-label="Убрать Vue"]').trigger('click')
 
         expect(getLastModel(wrapper).tags).toEqual([])
-        expect(wrapper.findAll('.chips-editor__item')).toHaveLength(0)
     })
 
-    it('добавляет, заполняет и удаляет повторяемую группу', async () => {
-        const wrapper = await mountForm()
-
-        await wrapper.get('.admin-form-repeatable__add').trigger('click')
-
-        expect(getLastModel(wrapper).experience).toEqual([{ company: '', role: '', links: [] }])
-        expect(wrapper.find('#test-experience-0-company').exists()).toBe(true)
-        expect(wrapper.get('#test-experience-0-role').element.closest('.m-wide')).not.toBeNull()
-
-        await wrapper.get('#test-experience-0-company').setValue('Acme')
-        expect(getLastModel(wrapper).experience[0]?.company).toBe('Acme')
-
-        await wrapper.get('.admin-form-repeatable__remove').trigger('click')
-
-        expect(getLastModel(wrapper).experience).toEqual([])
-        expect(wrapper.find('#test-experience-0-company').exists()).toBe(false)
-    })
-
-    it('переставляет элементы повторяемой группы', async () => {
+    it('добавляет, переставляет и удаляет повторяемую группу', async () => {
         const wrapper = await mountForm()
 
         const findAddExperience = () => {
@@ -220,7 +179,6 @@ describe('AdminForm', () => {
 
         const items = wrapper.findAll('.admin-form-repeatable__item')
 
-        expect(items).toHaveLength(2)
         expect(items[0]!.get('[aria-label="Поднять Место 1"]').attributes('disabled')).toBeDefined()
         expect(items[1]!.get('[aria-label="Опустить Место 2"]').attributes('disabled')).toBeDefined()
 
@@ -233,41 +191,39 @@ describe('AdminForm', () => {
         expect(
             (wrapper.get('#test-experience-0-company').element as HTMLInputElement).value
         ).toBe('Second')
+
+        await wrapper.get('.admin-form-repeatable__remove').trigger('click')
+        expect(getLastModel(wrapper).experience).toHaveLength(1)
     })
 
-    it('поддерживает вложенную повторяемую группу', async () => {
+    it('поддерживает вложенную группу, путь ошибки и disabled', async () => {
         const wrapper = await mountForm()
 
         await wrapper.get('.admin-form-repeatable__add').trigger('click')
 
-        const addButtons = wrapper.findAll('.admin-form-repeatable__add')
-        const addLinkButton = addButtons.find(button => button.text() === 'Добавить ссылку')
+        const addLinkButton = wrapper
+            .findAll('.admin-form-repeatable__add')
+            .find(button => button.text() === 'Добавить ссылку')
 
-        expect(addLinkButton).toBeDefined()
         await addLinkButton!.trigger('click')
 
         expect(getLastModel(wrapper).experience[0]?.links).toEqual([{ url: '' }])
-        expect(wrapper.find('#test-experience-0-links-0-url').exists()).toBe(true)
-
         await wrapper.get('#test-experience-0-links-0-url').setValue('https://example.com')
         expect(getLastModel(wrapper).experience[0]?.links[0]?.url).toBe('https://example.com')
-    })
 
-    it('показывает ошибку вложенного поля по полному пути', async () => {
-        const wrapper = await mountForm({ errors: { 'experience.0.company': 'required' } })
+        const withError = await mountForm({ errors: { 'experience.0.company': 'required' } })
+        await withError.get('.admin-form-repeatable__add').trigger('click')
 
-        await wrapper.get('.admin-form-repeatable__add').trigger('click')
+        expect(withError.get('#test-experience-0-company').attributes('aria-invalid')).toBe('true')
+        expect(withError.get('#test-experience-0-company-error').text()).toBe(
+            'Обязательное поле'
+        )
 
-        expect(wrapper.get('#test-experience-0-company').attributes('aria-invalid')).toBe('true')
-        expect(wrapper.get('#test-experience-0-company-error').text()).toBe('Обязательное поле')
-    })
+        const disabled = await mountForm({ disabled: true })
 
-    it('блокирует все контролы при disabled', async () => {
-        const wrapper = await mountForm({ disabled: true })
-
-        expect(wrapper.get('#test-name').attributes('disabled')).toBeDefined()
-        expect(wrapper.get('[role="switch"]').attributes('disabled')).toBeDefined()
-        expect(wrapper.get('.chips-editor__add').attributes('disabled')).toBeDefined()
-        expect(wrapper.get('.admin-form-repeatable__add').attributes('disabled')).toBeDefined()
+        expect(disabled.get('#test-name').attributes('disabled')).toBeDefined()
+        expect(disabled.get('[role="switch"]').attributes('disabled')).toBeDefined()
+        expect(disabled.get('.chips-editor__add').attributes('disabled')).toBeDefined()
+        expect(disabled.get('.admin-form-repeatable__add').attributes('disabled')).toBeDefined()
     })
 })

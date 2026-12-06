@@ -21,19 +21,12 @@ describe('mapProjectRow', () => {
         expect(mapProjectRow(row, 'ru').description).toBe('Партнёрская сеть')
     })
 
-    it('разбирает stack из JSON', () => {
+    it('разбирает stack из JSON и принимает уже разобранный mysql2', () => {
         expect(mapProjectRow(row, 'en').stack).toEqual(['Nuxt 3', 'TypeScript', 'SSR'])
-    })
-
-    it('принимает stack, уже разобранный mysql2', () => {
         expect(mapProjectRow({ ...row, stack: ['Nuxt 3'] }, 'en').stack).toEqual(['Nuxt 3'])
     })
 
-    it('превращает NULL repo в undefined', () => {
-        expect(mapProjectRow({ ...row, repo: null }, 'en').repo).toBeUndefined()
-    })
-
-    it('сохраняет остальные поля', () => {
+    it('сохраняет остальные поля и превращает NULL repo в undefined', () => {
         expect(mapProjectRow(row, 'en')).toEqual({
             slug: 'leadgid-cpa',
             title: 'Leadgid CPA',
@@ -45,17 +38,12 @@ describe('mapProjectRow', () => {
             type: 'corporate',
             year: 2025
         })
+        expect(mapProjectRow({ ...row, repo: null }, 'en').repo).toBeUndefined()
     })
 
-    it('падает на неизвестном типе проекта', () => {
+    it('падает на неверном типе, битом JSON и не-массиве строк', () => {
         expect(() => mapProjectRow({ ...row, type: 'blog' }, 'en')).toThrow('Unknown project type')
-    })
-
-    it('падает на битом JSON в stack', () => {
         expect(() => mapProjectRow({ ...row, stack: 'Nuxt 3' }, 'en')).toThrow('not valid JSON')
-    })
-
-    it('падает, если stack — не массив строк', () => {
         expect(() => mapProjectRow({ ...row, stack: '["Nuxt 3", 42]' }, 'en')).toThrow(
             'must be a JSON array of strings'
         )
