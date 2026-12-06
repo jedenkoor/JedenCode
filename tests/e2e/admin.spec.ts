@@ -40,12 +40,14 @@ test.describe('Админка', () => {
     test('API без входа закрыт', async ({ request }) => {
         expect((await request.get('/api/admin/projects')).status()).toBe(401)
         expect((await request.get('/api/admin/projects/1')).status()).toBe(401)
+        expect((await request.get('/api/admin/profile')).status()).toBe(401)
         expect(await (await request.get('/api/admin/session')).json()).toEqual({ isAdmin: false })
     })
 
-    test('изменение проектов без входа закрыто', async ({ request }) => {
+    test('изменение данных без входа закрыто', async ({ request }) => {
         expect((await request.post('/api/admin/projects', { data: {} })).status()).toBe(401)
         expect((await request.put('/api/admin/projects/1', { data: {} })).status()).toBe(401)
         expect((await request.delete('/api/admin/projects/1')).status()).toBe(401)
+        expect((await request.put('/api/admin/profile', { data: {} })).status()).toBe(401)
     })
 })

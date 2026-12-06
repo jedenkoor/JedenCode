@@ -1,6 +1,6 @@
 <template>
     <form class="admin-profile-form" @submit.prevent="emit('save')">
-        <TabsRoot v-model="activeTab" class="admin-profile-form__tabs">
+        <TabsRoot v-model="activeTab" :unmount-on-hide="false" class="admin-profile-form__tabs">
             <TabsList class="admin-profile-form__tab-list" aria-label="Разделы профиля">
                 <TabsTrigger
                     v-for="tab in PROFILE_TABS"
