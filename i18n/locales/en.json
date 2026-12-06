@@ -6,7 +6,8 @@
     },
     "common": {
         "opensInNewTab": "Opens in a new tab",
-        "logoHome": "JedenCode — go to home page"
+        "logoHome": "JedenCode — go to home page",
+        "retry": "Try again"
     },
     "theme": {
         "toLight": "Switch to light theme",

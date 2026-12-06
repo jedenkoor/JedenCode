@@ -98,6 +98,8 @@ export function useAdminProjectForm(projectId: number | null) {
     }
 
     const save = async (): Promise<boolean> => {
+        if (state.value === 'saving') return false
+
         errors.value = {}
         state.value = 'saving'
 

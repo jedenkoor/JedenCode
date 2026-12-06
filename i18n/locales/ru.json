@@ -6,7 +6,8 @@
     },
     "common": {
         "opensInNewTab": "Откроется в новой вкладке",
-        "logoHome": "JedenCode — на главную"
+        "logoHome": "JedenCode — на главную",
+        "retry": "Повторить"
     },
     "theme": {
         "toLight": "Включить светлую тему",

@@ -1,7 +1,12 @@
 <template>
     <section class="profile-block" aria-labelledby="profile-block-title">
         <div class="container">
-            <ErrorMessage v-if="error" :text="t('profile.loadError')" />
+            <ErrorMessage
+                v-if="error"
+                :text="t('profile.loadError')"
+                :retry-label="t('common.retry')"
+                @retry="refresh()"
+            />
 
             <LoadingSpinner v-else-if="pending" :text="t('profile.loading')" />
 
@@ -45,7 +50,7 @@ const locale = useAppLocale()
 // после переключения языка нужен отдельный запрос, а не refetch того же ключа.
 const profileLocale = locale.value
 
-const { data: profile, error, pending } = await useCachedAsyncData(
+const { data: profile, error, pending, refresh } = await useCachedAsyncData(
     `profile-${profileLocale}`,
     () => $fetch<Profile>('/api/profile', { query: { locale: profileLocale } }),
     { default: createEmptyProfile }

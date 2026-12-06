@@ -12,9 +12,12 @@
 
         <p v-else-if="state === 'notFound'" class="admin-project-page__note">Проект не найден.</p>
 
-        <p v-else-if="state === 'error'" class="admin-project-page__note" role="alert">
-            Не удалось загрузить проект.
-        </p>
+        <div v-else-if="state === 'error'" class="admin-project-page__error" role="alert">
+            <p class="admin-project-page__note">Не удалось загрузить проект.</p>
+            <button class="admin-project-page__retry" type="button" @click="loadProject">
+                Повторить
+            </button>
+        </div>
 
         <AdminProjectForm
             v-else
@@ -109,5 +112,29 @@ useHead({
 .admin-project-page__note {
     margin: 0;
     opacity: 0.8;
+}
+
+.admin-project-page__error {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+}
+
+.admin-project-page__retry {
+    padding: 6px 14px;
+    background: none;
+    border: 1px solid var(--main-text, #fff);
+    border-radius: 4px;
+    color: var(--main-text, #fff);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+
+    @media (hover: hover) {
+        &:hover {
+            border-color: var(--accent-text, #7aedf5);
+            color: var(--accent-text, #7aedf5);
+        }
+    }
 }
 </style>

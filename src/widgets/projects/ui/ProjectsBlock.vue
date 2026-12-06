@@ -4,7 +4,12 @@
             <h1 class="projects-block__title">{{ t('projects.title') }}</h1>
         </div>
 
-        <ErrorMessage v-if="error" :text="t('projects.loadError')" />
+        <ErrorMessage
+            v-if="error"
+            :text="t('projects.loadError')"
+            :retry-label="t('common.retry')"
+            @retry="refresh()"
+        />
 
         <LoadingSpinner v-else-if="pending" :text="t('projects.loading')" />
 
@@ -32,7 +37,7 @@ const locale = useAppLocale()
 // пересоздаёт компонент, поэтому запрос уходит один раз, без лишнего refetch.
 const projectsLocale = locale.value
 
-const { data: projects, error, pending } = await useCachedAsyncData(
+const { data: projects, error, pending, refresh } = await useCachedAsyncData(
     `projects-${projectsLocale}`,
     () => $fetch<Project[]>('/api/projects', { query: { locale: projectsLocale } }),
     { default: () => [] }

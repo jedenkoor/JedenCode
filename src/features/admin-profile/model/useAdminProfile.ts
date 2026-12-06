@@ -65,6 +65,8 @@ export function useAdminProfile() {
     }
 
     const save = async (): Promise<boolean> => {
+        if (state.value === 'saving') return false
+
         errors.value = {}
         state.value = 'saving'
 
