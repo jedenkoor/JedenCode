@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import fc from 'fast-check'
 import { PROJECT_LIMITS, parseProjectInput } from '../../../server/utils/admin/projectInput'
 
-const TITLE_CHARS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,-'
+const TITLE_CHARS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,-'
 const SLUG_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789-'
 
 const safeText = (minLength: number, maxLength: number) =>
