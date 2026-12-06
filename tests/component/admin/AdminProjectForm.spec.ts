@@ -76,6 +76,15 @@ describe('AdminProjectForm', () => {
         expect(getLastModel(wrapper).titleRu).toBe('Новое название')
     })
 
+    it('хранит год проекта строкой', async () => {
+        const wrapper = await mountForm()
+
+        await wrapper.get('#project-year').setValue('2027')
+
+        expect(getLastModel(wrapper).year).toBe('2027')
+        expect(wrapper.emitted('change')?.at(-1)).toEqual(['year'])
+    })
+
     it('обновляет тип проекта из селекта', async () => {
         const wrapper = await mountForm()
 

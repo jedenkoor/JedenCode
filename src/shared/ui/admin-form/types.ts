@@ -29,6 +29,8 @@ export type TextareaFormField<T extends object> = BaseFormField<T> & {
 
 export type NumberFormField<T extends object> = BaseFormField<T> & {
     kind: 'number'
+    /** `string` — как у нативного input, `number` — число для моделей вроде лет опыта */
+    valueMode?: 'string' | 'number'
     min?: number
     max?: number
     placeholder?: string

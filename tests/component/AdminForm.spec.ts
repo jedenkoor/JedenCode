@@ -19,6 +19,7 @@ type TestExperience = {
 type TestForm = {
     name: string
     kind: string
+    years: number
     enabled: boolean
     tags: string[]
     experience: TestExperience[]
@@ -45,6 +46,7 @@ const SCHEMA: FormSchema<TestForm> = [
                 onLabel: 'Включено',
                 offLabel: 'Выключено'
             },
+            { kind: 'number', name: 'years', label: 'Лет', valueMode: 'number' },
             { kind: 'chips', name: 'tags', label: 'Теги' },
             {
                 kind: 'repeatable',
@@ -75,6 +77,7 @@ const SCHEMA: FormSchema<TestForm> = [
 const createModel = (): TestForm => ({
     name: '',
     kind: 'one',
+    years: 0,
     enabled: false,
     tags: [],
     experience: []
@@ -102,7 +105,7 @@ describe('AdminForm', () => {
         expect(wrapper.findAll('.admin-form__section-title').map(title => title.text())).toEqual([
             'Основное'
         ])
-        expect(wrapper.findAll('.admin-form-field')).toHaveLength(5)
+        expect(wrapper.findAll('.admin-form-field')).toHaveLength(6)
         expect(wrapper.get('#test-name').attributes('aria-describedby')).toBe('test-name-hint')
         expect(wrapper.get('.admin-form-control__select').text()).toContain('Один')
         expect(wrapper.get('.admin-form-control__switch-label').text()).toBe('Выключено')
@@ -147,6 +150,15 @@ describe('AdminForm', () => {
         expect(wrapper.get('.admin-form-control__switch-label').text()).toBe('Включено')
     })
 
+    it('отдаёт число для number-поля с valueMode number', async () => {
+        const wrapper = await mountForm()
+
+        await wrapper.get('#test-years').setValue('12')
+
+        expect(getLastModel(wrapper).years).toBe(12)
+        expect(typeof getLastModel(wrapper).years).toBe('number')
+    })
+
     it('добавляет, не дублирует и удаляет чипсы', async () => {
         const wrapper = await mountForm()
         const input = wrapper.get('#test-tags')
@@ -185,6 +197,42 @@ describe('AdminForm', () => {
 
         expect(getLastModel(wrapper).experience).toEqual([])
         expect(wrapper.find('#test-experience-0-company').exists()).toBe(false)
+    })
+
+    it('переставляет элементы повторяемой группы', async () => {
+        const wrapper = await mountForm()
+
+        const findAddExperience = () => {
+            const button = wrapper
+                .findAll('.admin-form-repeatable__add')
+                .find(item => item.text() === 'Добавить место')
+
+            if (!button) throw new Error('кнопка добавления опыта не найдена')
+
+            return button
+        }
+
+        await findAddExperience().trigger('click')
+        await findAddExperience().trigger('click')
+
+        await wrapper.get('#test-experience-0-company').setValue('First')
+        await wrapper.get('#test-experience-1-company').setValue('Second')
+
+        const items = wrapper.findAll('.admin-form-repeatable__item')
+
+        expect(items).toHaveLength(2)
+        expect(items[0]!.get('[aria-label="Поднять Место 1"]').attributes('disabled')).toBeDefined()
+        expect(items[1]!.get('[aria-label="Опустить Место 2"]').attributes('disabled')).toBeDefined()
+
+        await items[0]!.get('[aria-label="Опустить Место 1"]').trigger('click')
+
+        expect(getLastModel(wrapper).experience.map(item => item.company)).toEqual([
+            'Second',
+            'First'
+        ])
+        expect(
+            (wrapper.get('#test-experience-0-company').element as HTMLInputElement).value
+        ).toBe('Second')
     })
 
     it('поддерживает вложенную повторяемую группу', async () => {

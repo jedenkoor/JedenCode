@@ -166,6 +166,14 @@ const textareaRows: ComputedRef<number> = computed(() =>
 const handleTextInput = (event: Event): void => {
     const target = event.target as HTMLInputElement | HTMLTextAreaElement
 
+    if (props.field.kind === 'number' && props.field.valueMode === 'number') {
+        const numericValue = target.value === '' ? 0 : Number(target.value)
+
+        emit('update:modelValue', Number.isFinite(numericValue) ? numericValue : 0)
+
+        return
+    }
+
     emit('update:modelValue', target.value)
 }
 

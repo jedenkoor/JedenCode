@@ -7,14 +7,36 @@
                 <div class="admin-form-repeatable__head">
                     <h3 class="admin-form-repeatable__title">{{ field.itemLabel }} {{ index + 1 }}</h3>
 
-                    <button
-                        class="admin-form-repeatable__remove"
-                        type="button"
-                        :disabled="disabled"
-                        @click="removeItem(index)"
-                    >
-                        {{ removeLabel }}
-                    </button>
+                    <div class="admin-form-repeatable__actions">
+                        <button
+                            class="admin-form-repeatable__move"
+                            type="button"
+                            :aria-label="`Поднять ${field.itemLabel} ${index + 1}`"
+                            :disabled="disabled || index === 0"
+                            @click="moveItem(index, -1)"
+                        >
+                            <span aria-hidden="true">↑</span>
+                        </button>
+
+                        <button
+                            class="admin-form-repeatable__move"
+                            type="button"
+                            :aria-label="`Опустить ${field.itemLabel} ${index + 1}`"
+                            :disabled="disabled || index === items.length - 1"
+                            @click="moveItem(index, 1)"
+                        >
+                            <span aria-hidden="true">↓</span>
+                        </button>
+
+                        <button
+                            class="admin-form-repeatable__remove"
+                            type="button"
+                            :disabled="disabled"
+                            @click="removeItem(index)"
+                        >
+                            {{ removeLabel }}
+                        </button>
+                    </div>
                 </div>
 
                 <AdminFormFields
@@ -85,6 +107,20 @@ const removeItem = (index: number): void => {
     )
 }
 
+const moveItem = (index: number, offset: number): void => {
+    const targetIndex = index + offset
+
+    if (targetIndex < 0 || targetIndex >= items.value.length) return
+
+    const nextItems = [...items.value]
+    const [movedItem] = nextItems.splice(index, 1)
+
+    if (!movedItem) return
+
+    nextItems.splice(targetIndex, 0, movedItem)
+    emit('update:modelValue', nextItems)
+}
+
 const handleItemChange = (index: number, change: FormFieldChange): void => {
     const nextItems = items.value.map((item, itemIndex) =>
         itemIndex === index ? { ...item, [change.name]: change.value } : item
@@ -134,6 +170,38 @@ const handleItemChange = (index: number, change: FormFieldChange): void => {
     margin: 0;
     font-size: 15px;
     font-weight: 600;
+}
+
+.admin-form-repeatable__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-form-repeatable__move {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    background: none;
+    border: 1px solid var(--border-color, rgba(127, 127, 127, 0.35));
+    border-radius: 4px;
+    color: var(--main-text, #fff);
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+
+    @media (hover: hover) {
+        &:hover:not(:disabled) {
+            border-color: var(--accent-text, #7aedf5);
+            color: var(--accent-text, #7aedf5);
+        }
+    }
+
+    &:disabled {
+        cursor: default;
+        opacity: 0.4;
+    }
 }
 
 .admin-form-repeatable__remove {
