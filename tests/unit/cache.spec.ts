@@ -12,6 +12,16 @@ describe('checkIsCacheFresh', () => {
         expect(checkIsCacheFresh({ fetchedAt: NOW - DEFAULT_CACHE_TTL_MS - 1 }, DEFAULT_CACHE_TTL_MS, NOW)).toBe(false)
     })
 
+    it('считает устаревшим ответ ровно на границе TTL', () => {
+        expect(
+            checkIsCacheFresh(
+                { fetchedAt: NOW - DEFAULT_CACHE_TTL_MS },
+                DEFAULT_CACHE_TTL_MS,
+                NOW
+            )
+        ).toBe(false)
+    })
+
     it('соблюдает переданный TTL', () => {
         expect(checkIsCacheFresh({ fetchedAt: NOW - 500 }, 400, NOW)).toBe(false)
         expect(checkIsCacheFresh({ fetchedAt: NOW - 300 }, 400, NOW)).toBe(true)
