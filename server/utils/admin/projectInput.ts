@@ -1,30 +1,6 @@
 import { PROJECT_TYPE_MESSAGE_KEYS, type ProjectType } from '@/entities/project/@x/server'
+import type { ProjectFieldError, ProjectInputErrors } from '@/shared/constants'
 import type { ProjectWriteInput } from '../../repositories/admin/projects'
-
-/** Код ошибки поля: текст подставляет админка */
-export type ProjectFieldError =
-    | 'required'
-    | 'tooShort'
-    | 'tooLong'
-    | 'invalidFormat'
-    | 'invalidType'
-    | 'tooMany'
-
-export type ProjectInputField =
-    | 'slug'
-    | 'type'
-    | 'titleEn'
-    | 'titleRu'
-    | 'descriptionEn'
-    | 'descriptionRu'
-    | 'demo'
-    | 'repo'
-    | 'image'
-    | 'stack'
-    | 'year'
-    | 'isPublished'
-
-export type ProjectInputErrors = Partial<Record<ProjectInputField, ProjectFieldError>>
 
 export type ProjectInputResult =
     | { ok: true; value: ProjectWriteInput }

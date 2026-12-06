@@ -1,25 +1,66 @@
 <template>
-    <div class="container admin-project-form">
-        <div class="admin-project-form__head">
-            <h1 class="admin-project-form__title">{{ pageTitle }}</h1>
+    <div class="container admin-project-page">
+        <div class="admin-project-page__head">
+            <h1 class="admin-project-page__title">{{ pageTitle }}</h1>
 
-            <NuxtLink class="admin-project-form__back" to="/admin/projects">К списку проектов</NuxtLink>
+            <NuxtLink class="admin-project-page__back" to="/admin/projects">К списку проектов</NuxtLink>
         </div>
 
-        <p class="admin-project-form__note" role="status">Форма появится на следующем шаге.</p>
+        <p v-if="checkIsInvalidId" class="admin-project-page__note">Проект не найден.</p>
+
+        <p v-else-if="state === 'loading'" class="admin-project-page__note" role="status">Загружаем проект…</p>
+
+        <p v-else-if="state === 'notFound'" class="admin-project-page__note">Проект не найден.</p>
+
+        <p v-else-if="state === 'error'" class="admin-project-page__note" role="alert">
+            Не удалось загрузить проект.
+        </p>
+
+        <AdminProjectForm
+            v-else
+            v-model="form"
+            :errors="errors"
+            :state="state"
+            @change="clearFieldError"
+            @submit="save"
+            @cancel="cancel"
+        />
     </div>
 </template>
 
 <script setup lang="ts">
-import { computed, type ComputedRef } from 'vue'
-import { useHead, useRoute, useSeoMeta } from '#imports'
+import { computed, onMounted, type ComputedRef } from 'vue'
+import { navigateTo, useHead, useRoute, useSeoMeta } from '#imports'
 import { NuxtLink } from '#components'
+import { AdminProjectForm, useAdminProjectForm } from '@/features/admin-projects'
+
+const ADMIN_PROJECTS_URL = '/admin/projects'
 
 const route = useRoute()
 
+const projectId: ComputedRef<number | null> = computed(() => {
+    const raw = route.params.id
+    const value = Number(Array.isArray(raw) ? raw[0] : raw)
+
+    return Number.isInteger(value) && value > 0 ? value : null
+})
+
+const checkIsEditRoute: ComputedRef<boolean> = computed(() => route.name === 'admin-project-edit')
+const checkIsInvalidId: ComputedRef<boolean> = computed(() => checkIsEditRoute.value && !projectId.value)
+
 const pageTitle: ComputedRef<string> = computed(() =>
-    route.name === 'admin-project-new' ? 'Новый проект' : 'Редактирование проекта'
+    checkIsEditRoute.value ? 'Редактирование проекта' : 'Новый проект'
 )
+
+const { form, errors, state, loadProject, save, clearFieldError } = useAdminProjectForm(projectId.value)
+
+const cancel = async (): Promise<void> => {
+    await navigateTo(ADMIN_PROJECTS_URL)
+}
+
+onMounted(() => {
+    if (projectId.value) void loadProject()
+})
 
 useSeoMeta({
     title: 'Проект — админка JedenCode',
@@ -32,27 +73,28 @@ useHead({
 </script>
 
 <style scoped>
-.admin-project-form {
+.admin-project-page {
+    max-width: 900px;
     padding-top: 40px;
     padding-bottom: 120px;
 }
 
-.admin-project-form__head {
+.admin-project-page__head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 24px;
+    margin-bottom: 28px;
 }
 
-.admin-project-form__title {
+.admin-project-page__title {
     margin: 0;
     font-size: 26px;
     font-weight: 600;
 }
 
-.admin-project-form__back {
+.admin-project-page__back {
     font-size: 14px;
     opacity: 0.75;
 
@@ -64,7 +106,7 @@ useHead({
     }
 }
 
-.admin-project-form__note {
+.admin-project-page__note {
     margin: 0;
     opacity: 0.8;
 }
