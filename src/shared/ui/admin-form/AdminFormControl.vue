@@ -257,26 +257,28 @@ const handleRepeatable = (value: Record<string, unknown>[]): void => {
     opacity: 0.7;
 }
 
-.admin-form-control__select-content {
+:global(.admin-form-control__select-content) {
     z-index: 50;
     min-width: var(--reka-select-trigger-width);
     padding: 4px;
     background-color: var(--secondary-bg, #2c2c33);
+    border: 1px solid var(--border-color, rgba(127, 127, 127, 0.35));
     border-radius: 5px;
+    color: var(--main-text, #fff);
     box-shadow: 0 8px 24px rgba(10, 12, 14, 0.45);
 }
 
-.admin-form-control__select-item {
+:global(.admin-form-control__select-item) {
     padding: 8px 10px;
     border-radius: 4px;
     font-size: 14px;
     cursor: pointer;
     outline: none;
+}
 
-    &[data-highlighted] {
-        background-color: var(--accent, #7aedf5);
-        color: var(--accent-contrast, #222222);
-    }
+:global(.admin-form-control__select-item[data-highlighted]) {
+    background-color: var(--accent, #7aedf5);
+    color: var(--accent-contrast, #222222);
 }
 
 .admin-form-control__switch-row {

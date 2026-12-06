@@ -12,6 +12,7 @@ export type {
 export type {
     Profile,
     ProfileContact,
+    ProfileContactKind,
     ProfileEducation,
     ProfileExperience,
     ProfileLanguage,

@@ -1,7 +1,7 @@
 <template>
     <div class="admin-form">
         <section v-for="section in schema" :key="section.title" class="admin-form__section">
-            <h2 class="admin-form__section-title">{{ section.title }}</h2>
+            <h2 v-if="!hideSectionTitle" class="admin-form__section-title">{{ section.title }}</h2>
 
             <AdminFormFields
                 :fields="section.fields"
@@ -26,10 +26,12 @@ withDefaults(
         errors?: FormFieldErrors
         idPrefix: string
         disabled?: boolean
+        hideSectionTitle?: boolean
     }>(),
     {
         errors: undefined,
-        disabled: false
+        disabled: false,
+        hideSectionTitle: false
     }
 )
 

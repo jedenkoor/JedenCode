@@ -13,8 +13,9 @@
                 <NuxtLink class="admin-panel__section-link" to="/admin/projects">Проекты</NuxtLink>
             </li>
             <li class="admin-panel__section">
-                <span class="admin-panel__section-title">Профиль и опыт</span>
-                <span class="admin-panel__section-note">появится позже</span>
+                <NuxtLink class="admin-panel__section-link" to="/admin/profile">
+                    Профиль и опыт
+                </NuxtLink>
             </li>
         </ul>
     </div>
@@ -100,10 +101,6 @@ useHead({
     border-radius: 5px;
 }
 
-.admin-panel__section-title {
-    font-weight: 600;
-}
-
 .admin-panel__section-link {
     font-weight: 600;
 
@@ -112,10 +109,5 @@ useHead({
             color: var(--accent-text, #7aedf5);
         }
     }
-}
-
-.admin-panel__section-note {
-    font-size: 14px;
-    opacity: 0.65;
 }
 </style>
