@@ -34,9 +34,10 @@ const archive = join(staging, basename(remoteArchive))
 
 try {
     copyFileSync('deploy/passenger/app.js', join(staging, 'app.js'))
+    copyFileSync('deploy/passenger/.htaccess', join(staging, '.htaccess'))
     cpSync('.output', join(staging, '.output'), { recursive: true, dereference: true })
 
-    execFileSync('tar', ['-czhf', archive, '-C', staging, 'app.js', '.output'], {
+    execFileSync('tar', ['-czhf', archive, '-C', staging, 'app.js', '.htaccess', '.output'], {
         stdio: 'inherit'
     })
 

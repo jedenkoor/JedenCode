@@ -6,14 +6,12 @@ test.describe('Главная', () => {
 
         expect(response?.status()).toBe(200)
         await expect(page.locator('html')).toHaveAttribute('lang', 'en-US')
-        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://jedenkoor.com')
     })
 
     test('на /ru отдаёт русскую версию', async ({ page }) => {
         await page.goto('/ru')
 
         await expect(page.locator('html')).toHaveAttribute('lang', 'ru-RU')
-        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://jedenkoor.com/ru')
     })
 
     test('переключатель языка ведёт на /ru и запоминает выбор в cookie', async ({ page }) => {

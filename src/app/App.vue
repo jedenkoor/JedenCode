@@ -52,10 +52,16 @@ const localeLinks = computed(() => {
     const hasGenericLanguage = (href: string): boolean =>
         links.some(link => 'hreflang' in link && link.href === href && link.hreflang !== 'x-default' && !link.hreflang.includes('-'))
 
-    return links.filter(link => {
-        if (!('hreflang' in link) || link.hreflang === 'x-default') return true
-        return !link.hreflang.includes('-') || !hasGenericLanguage(link.href)
-    })
+    return links
+        .filter(link => {
+            if (!('hreflang' in link) || link.hreflang === 'x-default') return true
+            return !link.hreflang.includes('-') || !hasGenericLanguage(link.href)
+        })
+        .map(link => {
+            if (!('href' in link) || link.href !== SITE_URL) return link
+
+            return { ...link, href: `${SITE_URL}/` }
+        })
 })
 
 useSeoMeta({
