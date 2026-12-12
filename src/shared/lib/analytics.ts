@@ -3,8 +3,7 @@ export const ANALYTICS_EVENTS = {
     contactClick: 'contact-click',
     projectDemo: 'project-demo',
     projectRepo: 'project-repo',
-    languageChange: 'language-change',
-    webVitals: 'web-vitals'
+    languageChange: 'language-change'
 } as const
 
 type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[keyof typeof ANALYTICS_EVENTS]

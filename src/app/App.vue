@@ -38,7 +38,8 @@ const analyticsScript = checkIsAnalyticsEnabled
               src: runtimeConfig.public.umamiScriptUrl,
               async: true,
               defer: true,
-              'data-website-id': umamiWebsiteId
+              'data-website-id': umamiWebsiteId,
+              'data-performance': 'true'
           }
       ]
     : []
