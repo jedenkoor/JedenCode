@@ -34,7 +34,8 @@ export default defineConfig({
             ...inheritedEnv,
             NITRO_PORT: String(PORT),
             NUXT_ADMIN_PASSWORD_HASH: hashAdminPassword(TEST_ADMIN_PASSWORD, TEST_ADMIN_PASSWORD_SALT),
-            NUXT_ADMIN_SESSION_SECRET: TEST_ADMIN_SESSION_SECRET
+            NUXT_ADMIN_SESSION_SECRET: TEST_ADMIN_SESSION_SECRET,
+            NUXT_PUBLIC_UMAMI_WEBSITE_ID: ''
         },
         reuseExistingServer: !process.env.CI,
         timeout: 120_000

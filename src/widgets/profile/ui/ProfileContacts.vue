@@ -1,6 +1,6 @@
 ﻿<template>
     <div class="profile-contacts">
-        <a class="profile-contacts__action" :href="cvUrl" download>{{ t('profile.cv') }}</a>
+        <a class="profile-contacts__action" :href="cvUrl" download @click="trackCvDownload">{{ t('profile.cv') }}</a>
         <a
             v-for="contact in contacts"
             :key="contact.kind"
@@ -8,6 +8,7 @@
             :href="contact.href"
             :target="contact.isExternal ? '_blank' : undefined"
             :rel="contact.isExternal ? 'noopener noreferrer' : undefined"
+            @click="trackContactClick(contact.kind)"
         >
             {{ contact.label }}
             <span v-if="contact.isExternal" class="visually-hidden">{{ t('common.opensInNewTab') }}</span>
@@ -18,6 +19,7 @@
 <script setup lang="ts">
 import { useI18n } from '#imports'
 import type { ProfileContact } from '@/entities/profile'
+import { ANALYTICS_EVENTS, trackAnalyticsEvent } from '@/shared/lib/analytics'
 
 const { t } = useI18n()
 
@@ -25,6 +27,14 @@ defineProps<{
     cvUrl: string
     contacts: ProfileContact[]
 }>()
+
+const trackCvDownload = (): void => {
+    trackAnalyticsEvent(ANALYTICS_EVENTS.cvDownload)
+}
+
+const trackContactClick = (kind: ProfileContact['kind']): void => {
+    trackAnalyticsEvent(ANALYTICS_EVENTS.contactClick, { kind })
+}
 </script>
 
 <style scoped>

@@ -14,7 +14,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useHead, useI18n, useLocaleHead, useRoute, useSeoMeta } from '#imports'
+import { useHead, useI18n, useLocaleHead, useRoute, useRuntimeConfig, useSeoMeta } from '#imports'
 import { NuxtPage } from '#components'
 import { SiteHeader } from '@/widgets/header'
 import { SiteFooter } from '@/widgets/footer'
@@ -27,6 +27,21 @@ const { t } = useI18n()
 const route = useRoute()
 const appLocale = useAppLocale()
 const localeHead = useLocaleHead({ seo: true })
+const runtimeConfig = useRuntimeConfig()
+
+const umamiWebsiteId = runtimeConfig.public.umamiWebsiteId
+const checkIsAnalyticsEnabled = !import.meta.dev && Boolean(umamiWebsiteId)
+
+const analyticsScript = checkIsAnalyticsEnabled
+    ? [
+          {
+              src: runtimeConfig.public.umamiScriptUrl,
+              async: true,
+              defer: true,
+              'data-website-id': umamiWebsiteId
+          }
+      ]
+    : []
 
 /**
  * Модуль добавляет hreflang и для кода локали (en), и для языка (en-US).
@@ -58,6 +73,7 @@ useHead(() => ({
     link: localeLinks.value,
     meta: localeHead.value.meta,
     script: [
+        ...analyticsScript,
         {
             type: 'application/ld+json' as const,
             innerHTML: JSON.stringify(

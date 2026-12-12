@@ -21,7 +21,11 @@ export default defineNuxtConfig({
         dbUser: '',
         dbPassword: '',
         adminPasswordHash: '',
-        adminSessionSecret: ''
+        adminSessionSecret: '',
+        public: {
+            umamiScriptUrl: 'https://cloud.umami.is/script.js',
+            umamiWebsiteId: ''
+        }
     },
 
     modules: ['@nuxtjs/i18n'],

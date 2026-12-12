@@ -16,7 +16,13 @@
 
         <div class="project-card__top">
             <h2 class="project-card__title">
-                <a class="project-card__title-link" :href="project.demo" target="_blank" rel="noopener noreferrer">
+                <a
+                    class="project-card__title-link"
+                    :href="project.demo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click="trackDemoClick(project.slug)"
+                >
                     {{ project.title }}
                     <span class="visually-hidden">{{ t('projects.card.openDemo') }}</span>
                 </a>
@@ -37,6 +43,7 @@
             :href="project.repo"
             target="_blank"
             rel="noopener noreferrer"
+            @click="trackRepoClick(project.slug)"
         >
             {{ t('projects.card.repo') }}
             <span class="visually-hidden">{{ t('common.opensInNewTab') }}</span>
@@ -46,6 +53,7 @@
 
 <script setup lang="ts">
 import { useI18n } from '#imports'
+import { ANALYTICS_EVENTS, trackAnalyticsEvent } from '@/shared/lib/analytics'
 import { PROJECT_TYPE_MESSAGE_KEYS } from '../model/projectTypeMessages'
 import type { Project } from '../model/types'
 
@@ -59,6 +67,14 @@ withDefaults(
     }>(),
     { isPriority: false }
 )
+
+const trackDemoClick = (slug: string): void => {
+    trackAnalyticsEvent(ANALYTICS_EVENTS.projectDemo, { slug })
+}
+
+const trackRepoClick = (slug: string): void => {
+    trackAnalyticsEvent(ANALYTICS_EVENTS.projectRepo, { slug })
+}
 </script>
 
 <style scoped>

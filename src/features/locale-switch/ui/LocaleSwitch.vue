@@ -29,6 +29,7 @@ import {
     type AppLocale
 } from '@/shared/constants'
 import { useAppLocale } from '@/shared/composables'
+import { ANALYTICS_EVENTS, trackAnalyticsEvent } from '@/shared/lib/analytics'
 
 const { t } = useI18n()
 const appLocale = useAppLocale()
@@ -49,6 +50,10 @@ const localeCookie = useCookie<string | null>(LOCALE_COOKIE_KEY, {
  */
 function handleSelect(code: AppLocale): void {
     localeCookie.value = code
+
+    if (code !== appLocale.value) {
+        trackAnalyticsEvent(ANALYTICS_EVENTS.languageChange, { locale: code })
+    }
 }
 </script>
 

@@ -106,6 +106,19 @@ NUXT_API_DELAY_MS=1500   # artificial delay for /api/* to check loaders
 NUXT_API_FAIL=projects   # forces /api/projects to answer 500 to check the error state
 ```
 
+### Analytics
+
+Umami is loaded only in production and only when the website ID is set. Local development and
+Playwright keep `NUXT_PUBLIC_UMAMI_WEBSITE_ID` empty.
+
+```
+NUXT_PUBLIC_UMAMI_SCRIPT_URL=https://cloud.umami.is/script.js
+NUXT_PUBLIC_UMAMI_WEBSITE_ID=<website id from Umami>
+```
+
+The tracker is cookie-free. SPA route changes are tracked automatically; custom events cover CV
+downloads, project demo/repository clicks and language switches.
+
 ## Project setup
 ```
 npm install
