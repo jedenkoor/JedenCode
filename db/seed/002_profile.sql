@@ -8,7 +8,7 @@ START TRANSACTION;
 DELETE FROM contacts;
 DELETE FROM profile;
 
-INSERT INTO profile (id, full_name, title_en, title_ru, headline_en, headline_ru, summary_en, summary_ru, location_en, location_ru, experience_years, cv_url_en, cv_url_ru) VALUES (1, 'Daniil Kuzmin', 'Senior Frontend Developer (Vue / Nuxt)', 'Senior Frontend-разработчик (Vue / Nuxt)', 'Vue/Nuxt and React, SSR and web performance', 'Vue/Nuxt и React, SSR и веб-производительность', 'Frontend developer with 7+ years of experience. I build SPA and SSR applications with Vue, Nuxt, React and TypeScript. I like clear, fast interfaces and code that is still easy to maintain a year later. I work closely with product, analysts, design and backend — from task discussion to release; I also review code and help new developers settle in. I want to move into a Product Engineer role — owning the product, its data and outcomes, while keeping a strong frontend background.', 'Фронтенд-разработчик с опытом больше 7 лет. Делаю SPA и SSR-приложения на Vue, Nuxt, React и TypeScript. Мне нравится, когда интерфейс понятный и быстрый, а код можно спокойно поддерживать через год. Работаю в связке с продуктом, аналитиком, дизайном и бэкендом — от обсуждения задачи до релиза; провожу код-ревью и помогаю новым разработчикам освоиться. Хочу перейти в Product Engineer — отвечать за продукт, данные и результат, сохранив сильную фронтенд-базу.', 'Saint Petersburg, Russia · Remote (UTC+3)', 'Санкт-Петербург, Россия · удалённо (UTC+3)', 7, '/cv/daniil-kuzmin-frontend-developer-en.pdf', '/cv/daniil-kuzmin-frontend-developer-ru.pdf');
+INSERT INTO profile (id, full_name, title_en, title_ru, headline_en, headline_ru, summary_en, summary_ru, location_en, location_ru, experience_years, cv_url_en, cv_url_ru) VALUES (1, 'Daniil Kuzmin', 'Senior Frontend Developer (Vue / Nuxt)', 'Senior Frontend-разработчик (Vue / Nuxt)', 'Vue/Nuxt and React, SSR and web performance', 'Vue/Nuxt и React, SSR и веб-производительность', 'I am a senior frontend developer with 7+ years of experience. I build SPA and SSR applications with Vue, Nuxt, React and TypeScript. I like clear, fast interfaces and code that is still easy to maintain a year later. I work closely with product, analysts, design and backend — from task discussion to release; I also review code and help new developers settle in.', 'Я senior-фронтенд-разработчик с опытом больше 7 лет. Делаю SPA и SSR-приложения на Vue, Nuxt, React и TypeScript. Мне нравится, когда интерфейс понятный и быстрый, а код можно спокойно поддерживать через год. Работаю в связке с продуктом, аналитиком, дизайном и бэкендом — от обсуждения задачи до релиза; провожу код-ревью и помогаю новым разработчикам освоиться.', 'Saint Petersburg, Russia · Remote (UTC+3)', 'Санкт-Петербург, Россия · удалённо (UTC+3)', 7, '/cv/daniil-kuzmin-frontend-developer-en.pdf', '/cv/daniil-kuzmin-frontend-developer-ru.pdf');
 
 INSERT INTO contacts (kind, label, href, is_external, sort_order) VALUES
 ('email', 'kuzmin.daniil.alexandrovich@gmail.com', 'mailto:kuzmin.daniil.alexandrovich@gmail.com', 0, 0),
@@ -34,6 +34,9 @@ INSERT INTO experience_links (experience_id, label, href, sort_order) VALUES
 
 INSERT INTO experience_achievements (experience_id, text_en, text_ru, sort_order) VALUES
 (1, 'Building the frontend with Vue 3, Feature-Sliced Design (FSD) architecture and Storybook UI components in an 8-person frontend team.', 'Разрабатываю фронтенд на Vue 3 с архитектурой Feature-Sliced Design (FSD) и UI-компонентами в Storybook в команде из 8 фронтенд-разработчиков.', 0),
+(1, 'Built the Media section from scratch (Vue 3, TypeScript, FSD): aligned the API contract with the backend, wrote ADRs for key decisions and designed the architecture for reuse in SSR.', 'Разработал с нуля раздел Медиа (Vue 3, TypeScript, FSD): согласовал API-контракт с бэкендом, написал ADR по ключевым решениям и заложил архитектуру под переиспользование в SSR.', 1),
+(1, 'Designed the SSR architecture of a news portal on Nuxt: justified the stack for SEO and defined the application structure.', 'Спроектировал SSR-архитектуру новостного портала на Nuxt: обосновал выбор стека под SEO и заложил структуру приложения.', 2),
+(1, 'Set up an AI-agent development workflow (Claude Code): connected Confluence via MCP for reading requirements, use it to write feature specifications and development plans, and added diff audit/review before PR.', 'Выстроил процесс разработки с ИИ-агентами (Claude Code): подключил Confluence через MCP для чтения ТЗ, составляю спецификацию по ТЗ и план разработки фичи, настроил аудит и ревью диффа перед PR.', 3),
 (2, 'Built an SSR application with Nuxt 3 + TypeScript, hybrid rendering and SEO (dynamic sitemap, OpenGraph, Schema.org): organic traffic grew by about 50%.', 'Разработал SSR-приложение на Nuxt 3 + TypeScript с гибридным рендерингом и SEO (динамические sitemap, OpenGraph, Schema.org): органический трафик вырос примерно на 50%.', 0),
 (2, 'Migrated a large application from Nuxt 2 to Nuxt 3: Composition API, Pinia, Vite; PageSpeed 30 → 73 on mobile and 99 on desktop, improved Core Web Vitals and reduced bundle size.', 'Мигрировал крупное приложение с Nuxt 2 на Nuxt 3: Composition API, Pinia, Vite; PageSpeed 30 → 73 на мобильных и 99 на десктопе, улучшил Core Web Vitals и уменьшил бандл.', 1),
 (2, 'Built an internal SPA/CRM with React + TypeScript: TanStack Query, React Hook Form, Zod, Zustand; authentication, role-based access and ECharts dashboards.', 'Создал внутреннюю SPA/CRM на React + TypeScript: TanStack Query, React Hook Form, Zod, Zustand; авторизация, ролевая модель, дашборды на ECharts.', 2),
@@ -51,7 +54,7 @@ INSERT INTO experience_achievements (experience_id, text_en, text_ru, sort_order
 
 DELETE FROM education;
 INSERT INTO education (degree_en, degree_ru, institution_en, institution_ru, period_en, period_ru, sort_order) VALUES
-('Bachelor — Computer Security', 'Бакалавр — Компьютерная безопасность', 'Saint Petersburg Electrotechnical University «LETI»', 'СПбГЭТУ «ЛЭТИ»', '2014 — 2020', '2014 — 2020', 0);
+('Bachelor''s degree, Computer Security', 'Бакалавр, «Компьютерная безопасность»', 'Saint Petersburg Electrotechnical University «LETI»', 'СПбГЭТУ «ЛЭТИ»', '2014 — 2020', '2014 — 2020', 0);
 
 DELETE FROM languages;
 INSERT INTO languages (language_en, language_ru, level_en, level_ru, sort_order) VALUES
@@ -114,7 +117,7 @@ INSERT INTO skills (group_id, text_en, text_ru, sort_order) VALUES
 (6, 'code review', 'код-ревью', 1),
 (6, 'mentoring', 'менторство', 2),
 (7, 'Cursor', 'Cursor', 0),
-(7, 'Claude', 'Claude', 1),
+(7, 'Claude Code', 'Claude Code', 1),
 (7, 'GitHub Copilot', 'GitHub Copilot', 2),
 (8, 'Three.js', 'Three.js', 0),
 (8, 'ECharts', 'ECharts', 1),

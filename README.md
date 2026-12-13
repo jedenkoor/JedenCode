@@ -67,6 +67,11 @@ node scripts/apply-sql.mjs db/migrations/001_init.sql db/seed/001_projects.sql d
 `001_projects.sql` upserts by `slug`; `002_profile.sql` replaces the whole profile. Both are safe to
 re-run, but `002` overwrites manual edits made in the database.
 
+### Resume content
+
+Profile content follows the resume in `C:\Projects\Job-Search\resume`. When the resume changes, use
+the runbook: [docs/resume-sync.md](./docs/resume-sync.md).
+
 ### Admin panel
 
 ```
